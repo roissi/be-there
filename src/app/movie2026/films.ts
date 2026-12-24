@@ -1,0 +1,26 @@
+export const films = [
+  ['La Gradiva', 'Marine Atlan', 'gradiva.jpg'],
+  ['Notre salut', 'Emmanuel Marre', 'notresalut.jpg'],
+  ['Burn', 'Makoto Nagahisa', 'burn.jpg'],
+  ['Silent Friend', 'Ildikó Enyedi', 'silentfriend.jpg'],
+  ['Dao', 'Alain Gomis', 'dao.jpg'],
+  [
+    'You Can See Everything',
+    'Nathan Fielder et Lance Oppenheim',
+    'canyousee.webp',
+  ],
+  ['Un jour avec mon père', 'Akinola Davies Jr.', 'unjouravecmonpere.jpg'],
+  ['Her Private Hell', 'Nicolas Winding Refn', 'herprivatehell.jpg'],
+  ['Les Échos du passé', 'Mascha Schilinski', 'lesechosdupasse.jfif'],
+  ['Un bon petit soldat', 'Stéphane Brizé', 'unbonpetitsoldat0.jpg'],
+  ['Union County', 'Adam Meeks', 'unioncounty.jfif'],
+  ['Merci d’être venu', 'Alain Cavalier', 'mercidetrevenu.jfif'],
+  ['Route algéricaine', 'Rabah Ameur-Zaïmeche', 'routealgericaine.jpg'],
+  ['Naza', 'Yuval Abraham et Rachel Szor', 'naza.jpg'],
+  ['Le Mystérieux Regard du flamant rose', 'Diego Céspedes', 'flamantrose.jpg'],
+].map(([title, director, file], index) => ({
+  title,
+  director,
+  poster: '/movies/2026/' + file,
+  rank: String(index + 1).padStart(2, '0'),
+}));

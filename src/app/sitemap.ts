@@ -10,5 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     { url: `${base}/movie2024`, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${base}/movie2025`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${base}/movie2026`, changeFrequency: 'yearly', priority: 0.6 },
   ];
 }

@@ -23,7 +23,7 @@
     "ctaPrimary": "Prendre un créneau",
     "ctaSecondary": "Voir les études de cas",
     "stats": [
-      { "k": "5+ ans", "v": "React / Node" },
+      { "k": "6+ ans", "v": "React / Node" },
       { "k": "App Router", "v": "Next.js" },
       { "k": "Stripe", "v": "paiement" },
       { "k": "15 ans", "v": "éditorial" }
