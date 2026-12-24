@@ -23,7 +23,7 @@
     "ctaPrimary": "Book a slot",
     "ctaSecondary": "View case studies",
     "stats": [
-      { "k": "5+ yrs", "v": "React / Node" },
+      { "k": "6+ yrs", "v": "React / Node" },
       { "k": "App Router", "v": "Next.js" },
       { "k": "Stripe", "v": "payments" },
       { "k": "15 yrs", "v": "editorial" }

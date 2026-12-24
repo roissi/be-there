@@ -1,17 +1,10 @@
-// src/app/movie2025/page.tsx
 'use client';
+import { MovieEditions } from '../movie-editions';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 
-type Vote = {
-  movie_id: number;
-  upvotes: number;
-  downvotes: number;
-};
-
-const YEAR = 2025;
-const LOCAL_STORAGE_KEY = `votedMovies_${YEAR}_v2`;
+import { useMovieVotes } from '../use-movie-votes';
 
 const movies = [
   {
@@ -77,50 +70,11 @@ const movies = [
 ];
 
 export default function CinemaPage() {
-  const [votes, setVotes] = useState<Vote[]>([]);
-  const [votedMovies, setVotedMovies] = useState<number[]>([]);
+  // Les votes historiques sont indexés par année de publication.
+  const { votes, votedMovies, status, pending, handleVote, retry } =
+    useMovieVotes(2025);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const [activeHover, setActiveHover] = useState<number | null>(null);
-
-  useEffect(() => {
-    const storedVotesString = localStorage.getItem(LOCAL_STORAGE_KEY);
-    const storedVotes = storedVotesString ? JSON.parse(storedVotesString) : [];
-    setVotedMovies(storedVotes);
-  }, []);
-
-  useEffect(() => {
-    async function fetchVotes() {
-      try {
-        const res = await fetch(`/api/votes?year=${YEAR}`);
-        if (!res.ok) throw new Error('Erreur lors du chargement des votes');
-        const data: Vote[] = await res.json();
-
-        const mappedVotes: Vote[] = movies.map((movie) => {
-          const voteData = data.find((vote) => vote.movie_id === movie.id);
-          return {
-            movie_id: movie.id,
-            upvotes: voteData?.upvotes ?? 0,
-            downvotes: voteData?.downvotes ?? 0,
-          };
-        });
-
-        setVotes(mappedVotes);
-      } catch (err) {
-        if (err instanceof Error) {
-          console.error(
-            'Erreur lors de la récupération des votes :',
-            err.message
-          );
-        } else {
-          console.error(
-            'Erreur inconnue lors de la récupération des votes :',
-            err
-          );
-        }
-      }
-    }
-    fetchVotes();
-  }, []);
 
   useEffect(() => {
     const checkTouchDevice = () => {
@@ -138,75 +92,30 @@ export default function CinemaPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const handleVote = async (movieId: number, type: 'up' | 'down') => {
-    const storedVotes = JSON.parse(
-      localStorage.getItem(LOCAL_STORAGE_KEY) || '[]'
-    ) as number[];
-
-    if (storedVotes.includes(movieId)) {
-      alert('Tu as déjà voté pour ce film, calme-toi :)');
-      return;
-    }
-
-    try {
-      const res = await fetch('/api/votes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ index: movieId, type, year: YEAR }),
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        throw new Error(
-          `Erreur API: ${res.status} - ${errorData.error || 'Unknown error'}`
-        );
-      }
-
-      const updatedVoted = [...storedVotes, movieId];
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updatedVoted));
-      setVotedMovies(updatedVoted);
-
-      // Re-fetch + remap
-      const updated = await fetch(`/api/votes?year=${YEAR}`).then((r) =>
-        r.json()
-      );
-      const mappedVotes: Vote[] = movies.map((movie) => {
-        const voteData = updated.find(
-          (vote: Vote) => vote.movie_id === movie.id
-        );
-        return {
-          movie_id: movie.id,
-          upvotes: voteData?.upvotes ?? 0,
-          downvotes: voteData?.downvotes ?? 0,
-        };
-      });
-      setVotes(mappedVotes);
-    } catch (err) {
-      if (err instanceof Error) {
-        console.error('Erreur lors de la mise à jour des votes :', err.message);
-      } else {
-        console.error(
-          'Erreur inconnue lors de la mise à jour des votes :',
-          err
-        );
-      }
-    }
-  };
-
   const shareUrl = 'https://www.bethere.cyrildegraeve.dev/';
-  const shareText = 'Découvrez le Top 10 Cinéma 2025 de Roissi !';
+  const shareText = 'Découvrez le Top 10 Cinéma 2024 de Roissi !';
 
   return (
     <div className="font-figtree bg-gray-200 min-h-screen flex flex-col">
-      <div className="flex-grow flex flex-col items-center py-12 px-6 relative">
+      <div className="flex-grow flex flex-col items-center pt-6 pb-12 px-6 relative">
+        <MovieEditions
+          current={2024}
+          className="mb-6 flex items-center rounded-full bg-white p-1 text-sm font-extrabold text-gray-700 shadow-sm [&>*]:rounded-full [&>*]:px-4 [&>*]:py-3 [&_a:hover]:bg-gray-100 [&_span]:bg-yellow-500 [&_span]:text-black"
+        />
         <motion.h1
           className="text-center text-3xl sm:text-4xl font-extrabold text-black bg-yellow-500 px-8 py-4 rounded-full shadow-md border-2 border-gray-300"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          Top 10 Cinéma 2025
+          Top 10 Cinéma 2024
         </motion.h1>
+        {status === 'unavailable' && (
+          <p role="status" className="mt-4 text-sm text-gray-700">
+            Votes indisponibles.{' '}
+            <button onClick={retry} className="underline">Réessayer</button>
+          </p>
+        )}
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 w-full max-w-6xl mt-16">
           {movies.map((movie, index) => {
@@ -255,30 +164,32 @@ export default function CinemaPage() {
                       {movie.director}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-4">
-                      <button
-                        className={`flex items-center gap-1 bg-gray-200 text-black px-3 py-1 rounded-md ${
-                          hasVoted
-                            ? 'opacity-70 cursor-not-allowed'
-                            : 'hover:bg-gray-100'
-                        }`}
-                        onClick={() => handleVote(movie.id, 'up')}
-                        disabled={hasVoted}
-                      >
-                        😊 {movieVote.upvotes}
-                      </button>
-                      <button
-                        className={`flex items-center gap-1 bg-gray-200 text-black px-3 py-1 rounded-md ${
-                          hasVoted
-                            ? 'opacity-70 cursor-not-allowed'
-                            : 'hover:bg-gray-100'
-                        }`}
-                        onClick={() => handleVote(movie.id, 'down')}
-                        disabled={hasVoted}
-                      >
-                        😞 {movieVote.downvotes}
-                      </button>
-                    </div>
+                    {status === 'ready' && (
+                      <div className="mt-4 flex items-center gap-4">
+                        <button
+                          className={`flex items-center gap-1 bg-gray-200 text-black px-3 py-1 rounded-md ${
+                            hasVoted
+                              ? 'opacity-70 cursor-not-allowed'
+                              : 'hover:bg-gray-100'
+                          }`}
+                          onClick={() => handleVote(movie.id, 'up')}
+                          disabled={hasVoted || pending}
+                        >
+                          😊 {movieVote.upvotes}
+                        </button>
+                        <button
+                          className={`flex items-center gap-1 bg-gray-200 text-black px-3 py-1 rounded-md ${
+                            hasVoted
+                              ? 'opacity-70 cursor-not-allowed'
+                              : 'hover:bg-gray-100'
+                          }`}
+                          onClick={() => handleVote(movie.id, 'down')}
+                          disabled={hasVoted || pending}
+                        >
+                          😞 {movieVote.downvotes}
+                        </button>
+                      </div>
+                    )}
                   </motion.div>
                 </motion.div>
 

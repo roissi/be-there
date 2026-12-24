@@ -1,17 +1,11 @@
 'use client';
+import { MovieEditions } from '../movie-editions';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { ThumbsUp, ThumbsDown, ArrowDown } from 'lucide-react';
 
-type Vote = {
-  movie_id: number;
-  upvotes: number;
-  downvotes: number;
-};
-
-const YEAR = 2026;
-const LOCAL_STORAGE_KEY = `votedMovies_${YEAR}_v2`;
+import { useMovieVotes } from '../use-movie-votes';
 
 const SOCIAL_LINKS = [
   { label: 'X', url: 'https://x.com/roissi' },
@@ -131,72 +125,15 @@ const numberVariants = {
 };
 
 export default function CinemaPage() {
-  const [votes, setVotes] = useState<Vote[]>([]);
-  const [votedMovies, setVotedMovies] = useState<number[]>([]);
+  // Les votes historiques sont indexés par année de publication.
+  const { votes, votedMovies, status, pending, handleVote, retry } =
+    useMovieVotes(2026);
   const [showTop15, setShowTop15] = useState(false);
 
   const bonusAnchorRef = useRef<HTMLDivElement | null>(null);
 
   const top10 = useMemo(() => movies.slice(0, 10), []);
   const bonus5 = useMemo(() => movies.slice(10, 15), []);
-
-  useEffect(() => {
-    const storedVotes = JSON.parse(
-      localStorage.getItem(LOCAL_STORAGE_KEY) || '[]'
-    );
-    setVotedMovies(storedVotes);
-
-    async function fetchVotes() {
-      try {
-        const res = await fetch(`/api/votes?year=${YEAR}`);
-        if (!res.ok) throw new Error('Erreur');
-        const data: Vote[] = await res.json();
-        const mappedVotes = movies.map((m) => {
-          const v = data.find((dv) => dv.movie_id === m.id);
-          return {
-            movie_id: m.id,
-            upvotes: v?.upvotes ?? 0,
-            downvotes: v?.downvotes ?? 0,
-          };
-        });
-        setVotes(mappedVotes);
-      } catch (err) {
-        console.error(err);
-      }
-    }
-    fetchVotes();
-  }, []);
-
-  const handleVote = async (movieId: number, type: 'up' | 'down') => {
-    if (votedMovies.includes(movieId)) return;
-    try {
-      const res = await fetch('/api/votes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ index: movieId, type, year: YEAR }),
-      });
-
-      if (res.ok) {
-        const updatedVoted = [...votedMovies, movieId];
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updatedVoted));
-        setVotedMovies(updatedVoted);
-
-        setVotes((prev) =>
-          prev.map((v) =>
-            v.movie_id === movieId
-              ? {
-                  ...v,
-                  [type === 'up' ? 'upvotes' : 'downvotes']:
-                    v[type === 'up' ? 'upvotes' : 'downvotes'] + 1,
-                }
-              : v
-          )
-        );
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   const renderMovieCard = (
     movie: (typeof movies)[number],
@@ -258,43 +195,45 @@ export default function CinemaPage() {
               </motion.div>
             </div>
 
-            <div className="mt-auto space-y-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-              <div className="h-[1px] w-full bg-zinc-700/50" />
-              <div className="flex gap-2">
-                <button
-                  onClick={() => handleVote(movie.id, 'up')}
-                  disabled={hasVoted}
-                  className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-sm border transition-all duration-300 ${
-                    hasVoted
-                      ? 'border-zinc-800 text-zinc-600 bg-zinc-900/50 cursor-not-allowed'
-                      : 'border-white/10 hover:border-yellow-500 hover:text-yellow-500 text-white bg-white/5 active:scale-95'
-                  }`}
-                >
-                  <ThumbsUp
-                    size={14}
-                    className={hasVoted ? '' : 'group-hover:animate-pulse'}
-                  />
-                  <span className="text-[10px] font-black tracking-widest">
-                    {movieVote.upvotes}
-                  </span>
-                </button>
+            {status === 'ready' && (
+              <div className="mt-auto space-y-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                <div className="h-[1px] w-full bg-zinc-700/50" />
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleVote(movie.id, 'up')}
+                    disabled={hasVoted || pending}
+                    className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-sm border transition-all duration-300 ${
+                      hasVoted
+                        ? 'border-zinc-800 text-zinc-600 bg-zinc-900/50 cursor-not-allowed'
+                        : 'border-white/10 hover:border-yellow-500 hover:text-yellow-500 text-white bg-white/5 active:scale-95'
+                    }`}
+                  >
+                    <ThumbsUp
+                      size={14}
+                      className={hasVoted ? '' : 'group-hover:animate-pulse'}
+                    />
+                    <span className="text-[10px] font-black tracking-widest">
+                      {movieVote.upvotes}
+                    </span>
+                  </button>
 
-                <button
-                  onClick={() => handleVote(movie.id, 'down')}
-                  disabled={hasVoted}
-                  className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-sm border transition-all duration-300 ${
-                    hasVoted
-                      ? 'border-zinc-800 text-zinc-600 bg-zinc-900/50 cursor-not-allowed'
-                      : 'border-white/10 hover:border-red-500 hover:text-red-500 text-white bg-white/5 active:scale-95'
-                  }`}
-                >
-                  <ThumbsDown size={14} />
-                  <span className="text-[10px] font-black tracking-widest">
-                    {movieVote.downvotes}
-                  </span>
-                </button>
+                  <button
+                    onClick={() => handleVote(movie.id, 'down')}
+                    disabled={hasVoted || pending}
+                    className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-sm border transition-all duration-300 ${
+                      hasVoted
+                        ? 'border-zinc-800 text-zinc-600 bg-zinc-900/50 cursor-not-allowed'
+                        : 'border-white/10 hover:border-red-500 hover:text-red-500 text-white bg-white/5 active:scale-95'
+                    }`}
+                  >
+                    <ThumbsDown size={14} />
+                    <span className="text-[10px] font-black tracking-widest">
+                      {movieVote.downvotes}
+                    </span>
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </motion.div>
@@ -318,12 +257,16 @@ export default function CinemaPage() {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-yellow-500/30 pb-20">
-      <header className="relative h-[50vh] flex flex-col items-center justify-center overflow-hidden border-b border-zinc-800/50">
+      <header className="relative min-h-[50vh] flex flex-col items-center overflow-hidden border-b border-zinc-800/50">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-800/20 via-zinc-950 to-zinc-950 z-0" />
+        <MovieEditions
+          current={2025}
+          className="relative z-10 mt-4 flex gap-3 text-base font-black italic text-zinc-400 [&>*]:p-3 [&_a:hover]:text-white [&_span]:text-yellow-500 [&_span]:underline [&_span]:decoration-2 [&_span]:underline-offset-4"
+        />
         <motion.div
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="z-10 text-center px-6"
+          className="z-10 my-auto text-center px-6 pt-6 pb-12"
         >
           <h1 className="text-6xl md:text-8xl font-black tracking-[-0.05em] uppercase italic leading-none">
             <span className="text-zinc-500">Top</span>{' '}
@@ -333,8 +276,16 @@ export default function CinemaPage() {
           </h1>
           <div className="mt-6 h-1 w-24 bg-yellow-500 mx-auto" />
           <p className="mt-6 text-zinc-400 font-medium tracking-widest uppercase text-[10px] md:text-xs">
-            Tu peux donner ton avis toi aussi en survolant les affiches des
-            films en question
+            {status === 'unavailable' ? (
+              <span role="status">
+                Votes indisponibles.{' '}
+                <button onClick={retry} className="text-yellow-500 underline">
+                  Réessayer
+                </button>
+              </span>
+            ) : status === 'ready' ? (
+              'Tu peux donner ton avis toi aussi en survolant les affiches des films en question'
+            ) : 'Chargement des votes…'}
           </p>
         </motion.div>
       </header>

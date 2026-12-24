@@ -1,0 +1,488 @@
+.page {
+  --paper: #f6f1e4;
+  --ink: #1d1b17;
+  --red: #d7381d;
+  --height: min(41svh, 32vw, 530px);
+  --step: min(13.6vw, 235px);
+  min-height: 100svh;
+  padding: 0 4vw 28px;
+  overflow: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  isolation: isolate;
+  position: relative;
+}
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/fabric_plaid.png') repeat;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: -1;
+}
+.page :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+.bar,
+.brand,
+.bar nav,
+.bar button,
+.footer,
+.footer button,
+.progress,
+.controls,
+.controls button,
+.list button {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.footer {
+  justify-content: space-between;
+  max-width: 1740px;
+  margin: auto;
+  font:
+    700 14px/1 'Courier New',
+    monospace;
+  text-transform: uppercase;
+}
+.bar {
+  height: clamp(68px, 9svh, 98px);
+  border-bottom: 1px solid;
+  position: relative;
+}
+.brand {
+  gap: 11px;
+  letter-spacing: -0.04em;
+  font:
+    bold 18px Helvetica,
+    sans-serif;
+  text-transform: none;
+}
+.brand svg {
+  color: var(--red);
+}
+.bar nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 30px;
+}
+.bar nav span,
+.bar a:hover {
+  color: var(--red);
+}
+.bar nav span::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 6px 1px 0;
+}
+.bar button,
+.footer button {
+  gap: 9px;
+  text-transform: inherit;
+  padding: 12px 0;
+}
+.bar button:hover,
+.footer button:hover {
+  color: var(--red);
+}
+.title {
+  font:
+    400 min(10vw, 15svh, 185px)/1.14 var(--anton),
+    Impact,
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 3.1svh auto 4.7svh;
+  animation: enter 0.6s both;
+}
+.title span {
+  color: var(--red);
+  position: relative;
+  display: inline-block;
+}
+.title svg {
+  position: absolute;
+  top: 97%;
+  left: -3%;
+  width: 108%;
+  transform: rotate(-2deg);
+  animation: draw 0.55s 0.35s both;
+}
+.stage {
+  height: calc(var(--height) * 1.13);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  touch-action: pan-y pinch-zoom;
+  animation: enter 0.65s 0.08s both;
+}
+.card {
+  position: absolute;
+  height: var(--height);
+  width: max-content;
+  transform: translate(
+      calc(var(--i) * var(--step)),
+      calc(var(--drop) * 1.2% + var(--d) * 2%)
+    )
+    rotate(calc(var(--i) * 6deg)) scale(calc(1 - var(--d) * 0.073));
+  box-shadow:
+    0 14px 26px -9px #23160370,
+    0 2px 6px #23160338;
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.32s;
+  user-select: none;
+}
+.card:disabled {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.card img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
+.stamp {
+  position: absolute;
+  top: -6%;
+  left: -23%;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: var(--paper);
+  border-radius: 50%;
+  width: 1.75em;
+  height: 1.75em;
+  font:
+    400 calc(var(--height) * 0.115)/1 var(--anton),
+    sans-serif;
+  transform: rotate(-12deg);
+  animation: stamp 0.45s 0.14s both;
+}
+.zoom {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: var(--paper);
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.controls {
+  margin: auto;
+  justify-content: space-between;
+  width: min(620px, 96%);
+  text-align: center;
+  gap: 12px;
+}
+.controls button,
+.viewer button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid;
+  border-radius: 50%;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.controls button svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.6;
+}
+.controls h2,
+.list button span {
+  font:
+    400 clamp(27px, 4.4svh, 48px)/1.12 var(--anton),
+    sans-serif;
+  text-wrap: balance;
+}
+.controls h2 {
+  animation: enter 0.36s both;
+}
+.controls p,
+.list small {
+  display: block;
+  font:
+    italic 21px/1.15 Georgia,
+    serif;
+  margin-top: 6px;
+}
+.footer {
+  margin-top: 3svh;
+  border-top: 1px solid;
+  padding-top: 6px;
+}
+.footer button {
+  margin-left: auto;
+}
+.footer .encore {
+  --flash: transparent;
+  position: relative;
+  padding: 11px 16px;
+  border-radius: 6px;
+  background: var(--flash);
+  color: #000;
+  text-transform: none;
+  font-size: 15px;
+  line-height: 1.3;
+  text-wrap: balance;
+  animation: blink 6s step-end infinite;
+}
+.footer .encore:is(:hover, :focus-visible) {
+  animation: none;
+  color: #000;
+  text-decoration: underline;
+}
+.encore svg {
+  flex: none;
+}
+.footer svg {
+  width: 18px;
+}
+.footer .marker {
+  position: absolute;
+  right: calc(100% + 10px);
+  width: min(9vw, 94px);
+  fill: var(--arrow, transparent);
+  pointer-events: none;
+}
+.progress {
+  gap: 12px;
+}
+.progress span {
+  width: clamp(60px, 13vw, 240px);
+  height: 3px;
+  background: #1d1b1730;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transition: width 0.5s;
+}
+.list {
+  max-width: 940px;
+  margin: auto;
+}
+.list button {
+  width: 100%;
+  text-align: left;
+  gap: 4vw;
+  border-top: 1px solid;
+  padding: 15px 0;
+  animation: enter 0.35s both;
+}
+.list b {
+  color: var(--red);
+  font:
+    400 28px var(--anton),
+    sans-serif;
+}
+.list img {
+  width: 50px;
+  height: 72px;
+  object-fit: contain;
+}
+.list button span {
+  font-size: clamp(22px, 3vw, 34px);
+}
+.list small {
+  font-size: 18px;
+}
+.list svg {
+  margin-left: auto;
+  flex: none;
+}
+.viewer {
+  background: none;
+  border: none;
+  padding: 0;
+  max-width: 100%;
+  max-height: 100dvh;
+  cursor: zoom-out;
+}
+.viewer::backdrop {
+  background: #12100ef2;
+}
+.viewer img {
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 94dvh;
+  animation: enter 0.35s both;
+}
+.viewer button {
+  position: fixed;
+  right: 2vw;
+  top: 2vh;
+  z-index: 1;
+  background: var(--paper);
+  width: 44px;
+  height: 44px;
+}
+@media (hover: hover) {
+  .card:not(:disabled):hover {
+    translate: 0 -10px;
+  }
+  .card {
+    transition-property: transform, opacity, translate;
+    transition-duration: 0.65s, 0.32s, 0.25s;
+  }
+  .card:hover .zoom {
+    opacity: 1;
+  }
+  .controls button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .list button:hover {
+    color: var(--red);
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .page {
+    --height: min(42svh, 61vw);
+    --step: 23vw;
+  }
+  .title {
+    margin: 6svh auto 7svh;
+    font-size: 12vw;
+  }
+  .stage {
+    height: calc(var(--height) * 1.17);
+  }
+  .footer {
+    margin-top: 6svh;
+  }
+}
+@media (max-width: 700px) {
+  .page {
+    padding-inline: 5vw;
+    --height: min(42svh, 79vw);
+    --step: 32vw;
+  }
+  .bar {
+    height: 66px;
+    font-size: 12px;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .bar nav {
+    gap: 14px;
+    left: 47%;
+  }
+  .bar button {
+    gap: 4px;
+  }
+  .bar button svg {
+    width: 18px;
+  }
+  .title {
+    font-size: 12.5vw;
+    margin: 5svh auto 7svh;
+  }
+  .controls {
+    width: 100%;
+    gap: 8px;
+    min-height: 110px;
+  }
+  .controls button {
+    width: 43px;
+    height: 43px;
+  }
+  .controls button svg {
+    width: 22px;
+  }
+  .controls h2 {
+    font-size: clamp(22px, 7vw, 32px);
+  }
+  .controls p {
+    font-size: 18px;
+  }
+  .footer {
+    font-size: 12px;
+    margin-top: 4svh;
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .footer .encore {
+    width: calc(100% - 13vw - 6px);
+    justify-content: center;
+    font-size: 14px;
+  }
+  .footer .marker {
+    right: calc(100% + 6px);
+    width: 13vw;
+  }
+  .footer button,
+  .progress {
+    gap: 6px;
+  }
+}
+@keyframes blink {
+  90% {
+    --arrow: #bf3019;
+  }
+  99% {
+    --arrow: transparent;
+  }
+  90%, 96% {
+    --flash: #bf3019;
+    color: #fff;
+  }
+  93%, 99% {
+    --flash: transparent;
+    color: #000;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
