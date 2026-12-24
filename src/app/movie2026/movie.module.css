@@ -1,5 +1,5 @@
 .page {
-  --paper: #f6f1e4;
+  --paper: #faf0d2;
   --ink: #1d1b17;
   --red: #d7381d;
   --height: min(41svh, 32vw, 530px);
@@ -445,17 +445,17 @@
   }
 }
 @keyframes blink {
-  90% {
+  74% {
     --arrow: #bf3019;
   }
   99% {
     --arrow: transparent;
   }
-  90%, 96% {
+  74%, 90% {
     --flash: #bf3019;
     color: #fff;
   }
-  93%, 99% {
+  83%, 99% {
     --flash: transparent;
     color: #000;
   }
