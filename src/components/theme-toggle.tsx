@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { useLocale } from 'next-intl';
 
 type Theme = 'light' | 'dark';
 
@@ -14,6 +15,15 @@ function applyTheme(theme: Theme) {
 }
 
 export default function ThemeToggle() {
+  const fr = useLocale() === 'fr';
+  const label = (dark: boolean) =>
+    fr
+      ? dark
+        ? 'Passer en mode clair'
+        : 'Passer en mode sombre'
+      : dark
+        ? 'Switch to light mode'
+        : 'Switch to dark mode';
   const [theme, setTheme] = React.useState<Theme>('light');
 
   React.useEffect(() => {
@@ -45,10 +55,8 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       className="rounded-full p-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white"
-      aria-label={
-        theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'
-      }
-      title={theme === 'dark' ? 'Mode sombre' : 'Mode clair'}
+      aria-label={label(theme === 'dark')}
+      title={label(theme === 'dark')}
     >
       {theme === 'dark' ? (
         <Sun className="h-5 w-5" />

@@ -1,4 +1,5 @@
 export type Experience = {
+  study?: string;
   title: string;
   org: string;
   period: string;
@@ -9,6 +10,7 @@ export type Experience = {
 };
 
 export type CaseStudy = {
+  slug: string;
   name: string;
   client: string;
   period: string;

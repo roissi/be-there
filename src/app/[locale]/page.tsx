@@ -1,6 +1,11 @@
 'use client';
 
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import s from './portfolio.module.css';
 import Script from 'next/script';
+import { useState } from 'react';
+import { CodeXml, Network, Rocket, Target } from 'lucide-react';
 import { useMessages, useTranslations } from 'next-intl';
 import {
   CaseStudiesSection,
@@ -11,15 +16,45 @@ import {
   TopBar,
 } from './home-sections';
 import type { MessagesShape } from './home-types';
+import { Section } from './home-ui';
 
 export default function HomePage() {
   const t = useTranslations();
+  const [origin, setOrigin] = useState<{
+    slug: string;
+    link: HTMLAnchorElement;
+    offset: number;
+  } | null>(null);
+
+  function returnToExperience() {
+    if (!origin) return;
+    const { link, offset } = origin;
+    setOrigin(null);
+    requestAnimationFrame(() => {
+      const target = link.getClientRects().length
+        ? link
+        : document.getElementById('experiences');
+      if (!target) return;
+      const y =
+        target === link
+          ? Math.max(90, Math.min(offset, window.innerHeight - 60))
+          : 96;
+      window.history.replaceState(window.history.state, '', '#experiences');
+      target.focus({ preventScroll: true });
+      window.scrollBy({ top: target.getBoundingClientRect().top - y });
+    });
+  }
+  const stack = t('hero.stack');
+  const technologies = stack.split(' · ');
   const messages = useMessages() as unknown as MessagesShape;
 
   const experiences = messages.experiences ?? [];
   const caseStudies = messages.caseStudies ?? [];
   const skillGroups = messages.skillGroups ?? [];
-  const heroStats = messages.hero?.stats ?? [];
+  const heroStats = messages.hero.stats.map((stat, index) => ({
+    ...stat,
+    k: t(`hero.stats.${index}.k`, { count: experiences.length }),
+  }));
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -42,105 +77,107 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-transparent text-neutral-900 dark:bg-[#36476e] dark:text-neutral-50">
-        <div className="pointer-events-none fixed inset-0 z-0">
-          <div
-            className={[
-              'absolute inset-0',
-              "bg-[url('/fabric_plaid.png')] bg-repeat",
-              '[background-size:520px_520px]',
-              'mix-blend-multiply',
-              'dark:opacity-[0.06] dark:mix-blend-overlay',
-            ].join(' ')}
+      <div
+        id="top"
+        className={`${s.page} ${GeistSans.variable} ${GeistMono.variable}`}
+      >
+        <TopBar
+          nav={{
+            sections: t('nav.sections'),
+            experiences: t('nav.experiences'),
+            skills: t('nav.skills'),
+            caseStudies: t('nav.caseStudies'),
+            contact: t('nav.contact'),
+          }}
+        />
+
+        <main className={s.wrap}>
+          <HeroSection
+            headline={t('hero.headline')}
+            emphasis={t('hero.emphasis')}
+            stack={stack}
+            lead={t('hero.lead')}
+            ctaPrimary={t('hero.ctaPrimary')}
+            ctaSecondary={t('hero.ctaSecondary')}
+            availability={t('contactCard.pillAvailability')}
+            remote={t('contactCard.pillRemote')}
+            stats={heroStats}
           />
 
-          <div className="absolute -top-24 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-sky-200/40 blur-3xl dark:bg-sky-500/10" />
-          <div className="absolute -bottom-24 left-1/3 h-80 w-[700px] -translate-x-1/2 rounded-full bg-teal-200/40 blur-3xl dark:bg-teal-500/10" />
-        </div>
-
-        <div className="relative z-10">
-          <TopBar
-            topline={t('topline')}
-            nav={{
-              sections: t('nav.sections'),
-              experiences: t('nav.experiences'),
-              skills: t('nav.skills'),
-              caseStudies: t('nav.caseStudies'),
-              contact: t('nav.contact'),
-            }}
-          />
-
-          <main className="relative mx-auto max-w-6xl px-6 pb-24 pt-12 sm:pt-16">
-            <HeroSection
-              pillLocation={t('hero.pillLocation')}
-              pillFocus={t('hero.pillFocus')}
-              pillStack={t('hero.pillStack')}
-              headline={t.rich('hero.headline', {
-                solid: (chunks) => (
-                  <span className="text-neutral-500 dark:text-neutral-400">
-                    {chunks}
-                  </span>
-                ),
-                fast: (chunks) => (
-                  <span className="text-neutral-500 dark:text-neutral-400">
-                    {chunks}
-                  </span>
-                ),
-                clean: (chunks) => (
-                  <span className="text-neutral-500 dark:text-neutral-400">
-                    {chunks}
-                  </span>
-                ),
-              })}
-              lead={t('hero.lead')}
-              ctaPrimary={t('hero.ctaPrimary')}
-              ctaSecondary={t('hero.ctaSecondary')}
-              contactTitle={t('contactCard.title')}
-              emailCta={t('contactCard.emailCta')}
-              phoneCta={t('contactCard.phoneCta')}
-              availability={t('contactCard.pillAvailability')}
-              remote={t('contactCard.pillRemote')}
-              stats={heroStats}
+          <div className="mt-12 space-y-20 sm:mt-16">
+            <CaseStudiesSection
+              eyebrow={t('sections.caseStudies.eyebrow')}
+              title={t('sections.caseStudies.title')}
+              viewLabel={t('caseStudy.view')}
+              columnContext={t('caseStudy.columns.context')}
+              columnDeliverables={t('caseStudy.columns.deliverables')}
+              columnOutcome={t('caseStudy.columns.outcome')}
+              caseStudies={caseStudies}
+              returnSlug={origin?.slug}
+              onReturn={returnToExperience}
             />
 
-            <div className="mt-16 space-y-16 sm:mt-20">
-              <CaseStudiesSection
-                eyebrow={t('sections.caseStudies.eyebrow')}
-                title={t('sections.caseStudies.title')}
-                viewLabel={t('caseStudy.view')}
-                columnContext={t('caseStudy.columns.context')}
-                columnDeliverables={t('caseStudy.columns.deliverables')}
-                columnOutcome={t('caseStudy.columns.outcome')}
-                caseStudies={caseStudies}
-              />
+            <ExperiencesSection
+              eyebrow={t('sections.experiences.eyebrow')}
+              title={t('sections.experiences.title')}
+              experiences={experiences}
+              onStudy={(slug, link) =>
+                setOrigin({
+                  slug,
+                  link,
+                  offset: link.getBoundingClientRect().top,
+                })
+              }
+            />
 
-              <ExperiencesSection
-                eyebrow={t('sections.experiences.eyebrow')}
-                title={t('sections.experiences.title')}
-                experiences={experiences}
-              />
+            <SkillsSection
+              eyebrow={t('sections.skills.eyebrow')}
+              title={t('sections.skills.title')}
+              groups={skillGroups}
+            />
 
-              <SkillsSection
-                eyebrow={t('sections.skills.eyebrow')}
-                title={t('sections.skills.title')}
-                groups={skillGroups}
-              />
+            <Section
+              id="methode"
+              eyebrow={t('method.eyebrow')}
+              title={t('method.title')}
+            >
+              <ol className={s.method}>
+                {[
+                  { step: 'scope', Icon: Target },
+                  { step: 'design', Icon: Network },
+                  { step: 'build', Icon: CodeXml },
+                  { step: 'launch', Icon: Rocket },
+                ].map(({ step, Icon }) => (
+                  <li key={step}>
+                    <h3>
+                      <Icon size={20} strokeWidth={1.75} aria-hidden />
+                      {t(`method.${step}.title`)}
+                    </h3>
+                    <p>{t(`method.${step}.description`)}</p>
+                  </li>
+                ))}
+              </ol>
+            </Section>
 
-              <ContactSection
-                eyebrow={t('sections.contact.eyebrow')}
-                title={t('sections.contact.title')}
-                headline={t('contactSection.headline')}
-                lead={t('contactSection.lead')}
-                ctaCalendly={t('contactSection.ctaCalendly')}
-                ctaEmail={t('contactSection.ctaEmail')}
-              />
+            <ContactSection
+              eyebrow={t('sections.contact.eyebrow')}
+              title={t('sections.contact.title')}
+              headline={t('contactSection.headline')}
+              lead={t('contactSection.lead')}
+              ctaCalendly={t('contactSection.ctaCalendly')}
+              ctaEmail={t('contactSection.ctaEmail')}
+            />
 
-              <footer className="pt-2 text-xs text-neutral-500 dark:text-neutral-400">
-                {t('footer', { year: new Date().getFullYear() })}
-              </footer>
-            </div>
-          </main>
-        </div>
+            <footer className={s.footer}>
+              <span>{t('footer', { year: new Date().getFullYear() })}</span>
+              <span className={s.footerStack}>
+                <span>{technologies.slice(0, 3).join(' · ')}</span>
+                <span>{technologies.slice(3).join(' · ')}</span>
+              </span>
+              <span>Paris / France</span>
+            </footer>
+          </div>
+        </main>
       </div>
     </>
   );
