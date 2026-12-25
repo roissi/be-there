@@ -25,8 +25,8 @@ const Modal: FC<{ onClose: () => void; type: string }> = ({
     switch (type) {
       case 'cv':
         return [
-          { label: 'EN version', href: '/CV_EN_CyrilDeGraeve.pdf' },
-          { label: 'FR version', href: '/CV_FR_CyrilDeGraeve.pdf' },
+          { label: 'EN version', href: '/Cyril-De-Graeve-CV-EN.pdf' },
+          { label: 'FR version', href: '/Cyril-De-Graeve-CV-FR.pdf' },
         ];
       case 'technicalFile':
         return [

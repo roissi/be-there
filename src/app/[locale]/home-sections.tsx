@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Calendar,
   ChevronDown,
+  Download,
   Github,
   Plus,
   Minus,
@@ -28,7 +29,7 @@ import {
   Section,
 } from './home-ui';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ProjectPreview } from './project-preview';
 import s from './portfolio.module.css';
 
@@ -243,6 +244,8 @@ export function HeroSection({
   remote: string;
   stats: HeroStat[];
 }) {
+  const locale = useLocale();
+  const t = useTranslations('contactCard');
   return (
     <>
       <div className={s.hero}>
@@ -290,6 +293,17 @@ export function HeroSection({
             <a href="tel:+33676045431">
               <Phone size={16} />
               06 76 04 54 31
+            </a>
+            <a
+              className={s.cv}
+              href={`/Cyril-De-Graeve-CV-${locale.toUpperCase()}.pdf`}
+              download
+              hrefLang={locale}
+              type="application/pdf"
+            >
+              <Download size={16} aria-hidden />
+              {t('downloadCV')}
+              <small>PDF</small>
             </a>
           </address>
         </div>
