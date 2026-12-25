@@ -1,6 +1,4 @@
 {
-  "topline": "Full-stack Developer (React / Next.js / Node)",
-
   "meta": {
     "title": "Cyril De Graeve — Fullstack Developer (React / Next.js / Node)",
     "description": "Fullstack developer specialised in Next.js (App Router), bespoke back-offices, e-commerce (Stripe), performance/SEO and VPS deployments.",
@@ -8,6 +6,7 @@
   },
 
   "nav": {
+    "backToTop": "Back to top",
     "sections": "Sections",
     "experiences": "Experience",
     "skills": "Skills",
@@ -15,26 +14,22 @@
     "contact": "Contact"
   },
   "hero": {
-    "pillLocation": "Paris · France",
-    "pillFocus": "Full-stack + DevOps + GenAI",
-    "pillStack": "React · Next.js · Node",
-    "headline": "I build web products that are <solid>robust</solid>, <fast>fast</fast> and <clean>clean</clean>.",
-    "lead": "Full-stack JavaScript developer. Specialised in high-standards builds and redesigns: Next.js App Router, bespoke back-offices, databases, e-commerce (Stripe), performance/SEO, and VPS deployments. Web + mobile web.",
-    "ctaPrimary": "Book a slot",
-    "ctaSecondary": "View case studies",
+    "headline": "Full-stack",
+    "emphasis": "developer.",
+    "lead": "I build bespoke e-commerce sites and business applications, from data modelling to production deployment.",
+    "stack": "TypeScript · Next.js · React · Node.js · PostgreSQL",
+    "ctaPrimary": "Book a call",
+    "ctaSecondary": "Explore case studies",
     "stats": [
-      { "k": "6+ yrs", "v": "React / Node" },
-      { "k": "App Router", "v": "Next.js" },
-      { "k": "Stripe", "v": "payments" },
-      { "k": "15 yrs", "v": "editorial" }
+      { "k": "6+ yrs", "v": "React and Node.js" },
+      { "k": "{count}", "v": "Selected roles" },
+      { "k": "5,779", "v": "Client records migrated" },
+      { "k": "15 yrs", "v": "Editorial experience" }
     ]
   },
   "contactCard": {
-    "title": "Direct contact",
-    "emailCta": "Send an email",
-    "phoneCta": "Call",
-    "pillAvailability": "Available: freelance projects",
-    "pillRemote": "Remote / hybrid (Paris)"
+    "pillAvailability": "Available for freelance work",
+    "pillRemote": "Paris · Hybrid or remote"
   },
   "sections": {
     "experiences": { "eyebrow": "Proof", "title": "Selected experience" },
@@ -43,11 +38,38 @@
     "contact": { "eyebrow": "Let’s talk", "title": "Contact" }
   },
   "caseStudy": {
-    "view": "View",
+    "backToExperience": "Back to experience",
+    "expand": "Explore project",
+    "collapse": "Collapse project",
+    "zoom": "Enlarge screenshots",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "close": "Close",
+    "view": "Visit site",
     "columns": {
       "context": "Context",
       "deliverables": "Deliverables",
       "outcome": "Outcome"
+    }
+  },
+  "method": {
+    "eyebrow": "Approach",
+    "title": "How I work",
+    "scope": {
+      "title": "Scoping",
+      "description": "I start with your day-to-day work and the tools you use. Together, we set priorities for the first release."
+    },
+    "design": {
+      "title": "Architecture",
+      "description": "I model your data and business rules, then choose the tools that fit your requirements."
+    },
+    "build": {
+      "title": "Development",
+      "description": "I build each workflow from the interface to the database. You test it against real scenarios."
+    },
+    "launch": {
+      "title": "Launch",
+      "description": "I deploy the application, check the key workflows and help your team get started."
     }
   },
   "contactSection": {
@@ -56,11 +78,17 @@
     "ctaCalendly": "Calendly",
     "ctaEmail": "Email"
   },
-  "footer": "© {year} Cyril De Graeve · React / Next.js / Node · Paris",
+  "footer": "© {year} Cyril De Graeve",
+  "timeline": {
+    "study": "View case study",
+    "more": "Show {count} more roles",
+    "less": "Show only the first {count} roles"
+  },
   "experiences": [
     {
       "title": "Full-stack JavaScript Developer & Product Architect",
       "org": "Librairie Anne Lamort",
+      "study": "anne-lamort",
       "period": "2026",
       "link": {
         "label": "Website",
@@ -88,6 +116,7 @@
     {
       "title": "Full-stack JavaScript Developer & Product Architect",
       "org": "Hugues de Bourbon",
+      "study": "hugues-de-bourbon",
       "period": "2026",
       "link": {
         "label": "Website",
@@ -117,6 +146,7 @@
     {
       "title": "Full-stack JavaScript Developer & Product Architect",
       "org": "Numero K (Kefir)",
+      "study": "numero-k",
       "period": "2026",
       "link": {
         "label": "Website",
@@ -173,6 +203,7 @@
     {
       "title": "Full-stack JavaScript Developer & GenAI",
       "org": "GenAI Assistant",
+      "study": "assistant-genai",
       "period": "2025",
       "link": {
         "label": "GitHub repo",
@@ -196,6 +227,7 @@
     {
       "title": "Full-stack JavaScript Developer & DevOps",
       "org": "Librairie Pierre Saunier",
+      "study": "pierre-saunier",
       "period": "2025",
       "link": { "label": "Website", "href": "https://www.pierre-saunier.fr" },
       "tech": [
@@ -417,6 +449,7 @@
   ],
   "caseStudies": [
     {
+      "slug": "anne-lamort",
       "name": "Librairie Anne Lamort",
       "client": "FileMaker migration and printed catalogue mailings",
       "period": "2026",
@@ -439,6 +472,7 @@
       ]
     },
     {
+      "slug": "hugues-de-bourbon",
       "name": "Hugues de Bourbon",
       "client": "Complete business platform + e-commerce + back-office",
       "period": "2026",
@@ -476,6 +510,7 @@
       ]
     },
     {
+      "slug": "numero-k",
       "name": "Numero K",
       "client": "Auction-based e-commerce MVP + member area + admin",
       "period": "2026",
@@ -508,6 +543,7 @@
       ]
     },
     {
+      "slug": "pierre-saunier",
       "name": "Librairie Pierre Saunier",
       "client": "Redesign + e-commerce + admin",
       "period": "2025",
@@ -539,6 +575,7 @@
       ]
     },
     {
+      "slug": "assistant-genai",
       "name": "GenAI “Book Sheet” Assistant",
       "client": "Editorial automation (books)",
       "period": "2025",
@@ -566,12 +603,15 @@
     {
       "title": "Front-end",
       "items": [
+        "JavaScript (ES6+)",
         "React",
         "Next.js (App Router)",
         "TypeScript",
         "Tailwind CSS",
         "Framer Motion",
-        "Accessibility (basics)"
+        "Internationalisation (i18n)",
+        "Accessibility (basics)",
+        "Technical SEO (SSR, metadata, structured data)"
       ]
     },
     {
@@ -584,6 +624,7 @@
         "Auth (Better Auth / NextAuth / JWT)",
         "Server Actions / Route Handlers",
         "Stripe (PaymentIntent / webhooks)",
+        "Brevo API (transactional emails and newsletters)",
         "Uploads + images (Sharp)"
       ]
     },
@@ -595,7 +636,8 @@
         "Drizzle ORM",
         "Transactional concurrency (pg_advisory_xact_lock)",
         "Supabase (usage)",
-        "Modelling + relations + migrations"
+        "Modelling + relations + migrations",
+        "Legacy data migration"
       ]
     },
     {
@@ -604,10 +646,11 @@
         "Monorepo (pnpm workspaces)",
         "Linux VPS",
         "Nginx",
+        "Caddy",
         "SSL (Let’s Encrypt)",
         "PM2",
         "Pragmatic hardening",
-        "Brevo API (transactional + newsletters)"
+        "Unit testing (Jest)"
       ]
     },
     {
@@ -620,11 +663,12 @@
       ]
     },
     {
-      "title": "Bonus",
+      "title": "Cross-functional skills",
       "items": [
-        "Editorial / copywriting",
-        "SEO",
-        "Synthesis",
+        "Editorial expertise & copywriting",
+        "Editorial SEO",
+        "GEO (Generative Engine Optimisation)",
+        "Distilling complex information",
         "Client relations",
         "Professional English"
       ]

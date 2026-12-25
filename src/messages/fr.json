@@ -1,6 +1,4 @@
 {
-  "topline": "Développeur Fullstack React / Next.js / Node",
-
   "meta": {
     "title": "Cyril De Graeve — Développeur Fullstack (React / Next.js / Node)",
     "description": "Développeur fullstack spécialisé Next.js (App Router), back-offices sur-mesure, e-commerce (Stripe), perf/SEO et déploiement VPS.",
@@ -8,33 +6,30 @@
   },
 
   "nav": {
+    "backToTop": "Retour en haut",
     "sections": "Sections",
     "experiences": "Expériences",
     "skills": "Compétences",
-    "caseStudies": "Case studies",
+    "caseStudies": "Études de cas",
     "contact": "Contact"
   },
   "hero": {
-    "pillLocation": "Paris · FR",
-    "pillFocus": "Fullstack + DevOps + GenAI",
-    "pillStack": "React · Next.js · Node",
-    "headline": "Je conçois des produits web <solid>solides</solid>, <fast>rapides</fast> et <clean>propres</clean>.",
-    "lead": "Développeur Fullstack JavaScript. Spécialisé dans les créations et refontes « haut niveau d’exigence » : Next.js App Router, back-offices sur-mesure, bases de données, e-commerce (Stripe), perf/SEO, déploiement VPS. Web + web mobile.",
+    "headline": "Développeur",
+    "emphasis": "fullstack.",
+    "lead": "Je conçois des sites e-commerce et des applications métier sur mesure, de la modélisation des données à la mise en production.",
+    "stack": "TypeScript · Next.js · React · Node.js · PostgreSQL",
     "ctaPrimary": "Prendre un créneau",
     "ctaSecondary": "Voir les études de cas",
     "stats": [
-      { "k": "6+ ans", "v": "React / Node" },
-      { "k": "App Router", "v": "Next.js" },
-      { "k": "Stripe", "v": "paiement" },
-      { "k": "15 ans", "v": "éditorial" }
+      { "k": "6+ ans", "v": "React et Node.js" },
+      { "k": "{count}", "v": "Expériences présentées" },
+      { "k": "5 779", "v": "Fiches clients migrées" },
+      { "k": "15 ans", "v": "Parcours éditorial" }
     ]
   },
   "contactCard": {
-    "title": "Contact direct",
-    "emailCta": "Envoyer un email",
-    "phoneCta": "Appeler",
-    "pillAvailability": "Disponible : missions freelance",
-    "pillRemote": "Remote / hybride Paris"
+    "pillAvailability": "Disponible en freelance",
+    "pillRemote": "Paris · Hybride ou à distance"
   },
   "sections": {
     "experiences": {
@@ -42,15 +37,42 @@
       "title": "Expériences sélectionnées"
     },
     "skills": { "eyebrow": "Stack", "title": "Compétences" },
-    "caseStudies": { "eyebrow": "Détails", "title": "Case studies" },
+    "caseStudies": { "eyebrow": "Détails", "title": "Études de cas" },
     "contact": { "eyebrow": "Je suis à l’écoute", "title": "Contact" }
   },
   "caseStudy": {
-    "view": "Voir",
+    "backToExperience": "Retour à l’expérience",
+    "expand": "Explorer le projet",
+    "collapse": "Replier le projet",
+    "zoom": "Agrandir les captures",
+    "desktop": "Ordinateur",
+    "mobile": "Mobile",
+    "close": "Fermer",
+    "view": "Voir le site",
     "columns": {
       "context": "Contexte",
       "deliverables": "Livrables",
       "outcome": "Résultat"
+    }
+  },
+  "method": {
+    "eyebrow": "Méthode",
+    "title": "Comment je travaille",
+    "scope": {
+      "title": "Cadrage",
+      "description": "Je pars de vos gestes métier et de vos outils actuels. Ensemble, on fixe les priorités de la première version."
+    },
+    "design": {
+      "title": "Architecture",
+      "description": "Je modélise les données et les règles métier, puis je choisis les outils adaptés à vos contraintes."
+    },
+    "build": {
+      "title": "Développement",
+      "description": "Je construis chaque parcours, de l’interface à la base de données. Vous le testez sur des cas réels."
+    },
+    "launch": {
+      "title": "Mise en production",
+      "description": "Je déploie l’application, vérifie les parcours clés et accompagne votre équipe dans la prise en main."
     }
   },
   "contactSection": {
@@ -59,14 +81,20 @@
     "ctaCalendly": "Calendly",
     "ctaEmail": "Email"
   },
-  "footer": "© {year} Cyril De Graeve · React / Next.js / Node · Paris",
+  "footer": "© {year} Cyril De Graeve",
+  "timeline": {
+    "study": "Voir l’étude de cas",
+    "more": "Voir les {count} autres expériences",
+    "less": "Revenir aux {count} premières expériences"
+  },
   "experiences": [
     {
       "title": "Développeur Fullstack JavaScript & Architecte Produit",
       "org": "Librairie Anne Lamort",
+      "study": "anne-lamort",
       "period": "2026",
       "link": {
-        "label": "Website",
+        "label": "Site",
         "href": "https://anne-lamort.com/"
       },
       "tech": [
@@ -91,9 +119,10 @@
     {
       "title": "Développeur Fullstack JavaScript & Architecte Produit",
       "org": "Hugues de Bourbon",
+      "study": "hugues-de-bourbon",
       "period": "2026",
       "link": {
-        "label": "Website",
+        "label": "Site",
         "href": "https://huguesdebourbon.com/"
       },
       "tech": [
@@ -120,9 +149,10 @@
     {
       "title": "Développeur Fullstack JavaScript & Architecte Produit",
       "org": "Numéro K (Kefir)",
+      "study": "numero-k",
       "period": "2026",
       "link": {
-        "label": "Website",
+        "label": "Site",
         "href": "https://numerok-paris.fr/"
       },
       "tech": [
@@ -150,7 +180,7 @@
       "org": "Librairie J.-F. Fourcade",
       "period": "2025 - 2026",
       "link": {
-        "label": "Website",
+        "label": "Site",
         "href": "https://www.librairie-fourcade.com/"
       },
       "tech": [
@@ -176,6 +206,7 @@
     {
       "title": "Développeur Fullstack JavaScript & GenAI",
       "org": "Assistant GenAI",
+      "study": "assistant-genai",
       "period": "2025",
       "link": {
         "label": "Repo GitHub",
@@ -199,6 +230,7 @@
     {
       "title": "Développeur Fullstack JavaScript & DevOps",
       "org": "Librairie Pierre Saunier",
+      "study": "pierre-saunier",
       "period": "2025",
       "link": { "label": "Site", "href": "https://www.pierre-saunier.fr" },
       "tech": [
@@ -417,6 +449,7 @@
   ],
   "caseStudies": [
     {
+      "slug": "anne-lamort",
       "name": "Librairie Anne Lamort",
       "client": "Migration FileMaker et gestion des catalogues papier",
       "period": "2026",
@@ -439,6 +472,7 @@
       ]
     },
     {
+      "slug": "hugues-de-bourbon",
       "name": "Hugues de Bourbon",
       "client": "Plateforme métier complète + e-commerce + back-office",
       "period": "2026",
@@ -476,6 +510,7 @@
       ]
     },
     {
+      "slug": "numero-k",
       "name": "Numéro K",
       "client": "MVP e-commerce aux enchères + espace membre + admin",
       "period": "2026",
@@ -508,6 +543,7 @@
       ]
     },
     {
+      "slug": "pierre-saunier",
       "name": "Librairie Pierre Saunier",
       "client": "Refonte + e-commerce + back-office",
       "period": "2025",
@@ -539,6 +575,7 @@
       ]
     },
     {
+      "slug": "assistant-genai",
       "name": "Assistant GenAI “Fiche Livre”",
       "client": "Automatisation éditoriale (livre)",
       "period": "2025",
@@ -564,18 +601,21 @@
   ],
   "skillGroups": [
     {
-      "title": "Front",
+      "title": "Front-end",
       "items": [
+        "JavaScript (ES6+)",
         "React",
         "Next.js (App Router)",
         "TypeScript",
         "Tailwind CSS",
         "Framer Motion",
-        "Accessibilité (bases)"
+        "Internationalisation (i18n)",
+        "Accessibilité (bases)",
+        "SEO technique (SSR, métadonnées, données structurées)"
       ]
     },
     {
-      "title": "Back",
+      "title": "Back-end",
       "items": [
         "Node.js",
         "Fastify",
@@ -584,6 +624,7 @@
         "Auth (Better Auth / NextAuth / JWT)",
         "Server Actions / Route Handlers",
         "Stripe (PaymentIntent / webhooks)",
+        "Brevo API (emails transactionnels et newsletters)",
         "Uploads + images (Sharp)"
       ]
     },
@@ -595,7 +636,8 @@
         "Drizzle ORM",
         "Concurrence transactionnelle (pg_advisory_xact_lock)",
         "Supabase (usage)",
-        "Modélisation + relations + migrations"
+        "Modélisation + relations + migrations",
+        "Migration de données legacy"
       ]
     },
     {
@@ -604,10 +646,11 @@
         "Monorepo (pnpm workspaces)",
         "VPS Linux",
         "Nginx",
+        "Caddy",
         "SSL (Let’s Encrypt)",
         "PM2",
         "Hardening « pragmatique »",
-        "Brevo API (transactionnel + newsletters)"
+        "Tests unitaires (Jest)"
       ]
     },
     {
@@ -620,13 +663,14 @@
       ]
     },
     {
-      "title": "Bonus rare",
+      "title": "Compétences transversales",
       "items": [
-        "Éditorial / copy",
-        "SEO",
-        "Synthèse",
+        "Expertise éditoriale & copywriting",
+        "SEO éditorial",
+        "GEO (optimisation pour les moteurs de recherche génératifs)",
+        "Esprit de synthèse",
         "Relation client",
-        "Anglais pro"
+        "Anglais professionnel"
       ]
     }
   ]

@@ -14,6 +14,7 @@
     "@fortawesome/react-fontawesome": "^0.2.2",
     "@supabase/supabase-js": "^2.47.10",
     "framer-motion": "^11.11.10",
+    "geist": "^1.10.0",
     "lucide-react": "^0.453.0",
     "next": "^15.5.31",
     "next-intl": "^3.25.0",

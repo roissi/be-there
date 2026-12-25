@@ -4,8 +4,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Languages } from 'lucide-react';
+import s from './portfolio.module.css';
 
 function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ');
@@ -31,16 +30,13 @@ export function LocaleToggle() {
     <button
       type="button"
       onClick={onToggle}
-      className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/60 px-3 py-2 text-xs font-medium text-neutral-700 backdrop-blur transition hover:bg-neutral-100/50 dark:border-neutral-800 dark:bg-neutral-900/40 dark:text-neutral-200 dark:hover:bg-neutral-900/60"
+      className={s.locale}
       aria-label={
         nextLocale === 'fr' ? 'Passer en français' : 'Switch to English'
       }
       title={nextLocale === 'fr' ? 'FR' : 'EN'}
     >
-      <Languages className="h-4 w-4" />
-      <span className="uppercase">{locale}</span>
-      <span className="text-neutral-400 dark:text-neutral-500">→</span>
-      <span className="uppercase">{nextLocale}</span>
+      {nextLocale.toUpperCase()}
     </button>
   );
 }
@@ -58,13 +54,9 @@ export function Section({
 }) {
   return (
     <section id={id} className="scroll-mt-24">
-      <div className="mb-7">
-        <p className="text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-300">
-          {eyebrow}
-        </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-3xl">
-          {title}
-        </h2>
+      <div className={s.sectionHeading}>
+        <p>{eyebrow}</p>
+        <h2>{title}</h2>
       </div>
       {children}
     </section>
@@ -78,26 +70,11 @@ export function Reveal({
   children: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? { opacity: 1 } : { opacity: 0, y: 12 }}
-      whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -120px 0px' }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn(s.reveal, className)}>{children}</div>;
 }
 
 export function Pill({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-neutral-200 bg-white/70 px-3 py-1 text-xs text-neutral-700 backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/40 dark:text-neutral-200">
-      {children}
-    </span>
-  );
+  return <span className={s.tag}>{children}</span>;
 }
 
 export function Card({
@@ -107,17 +84,7 @@ export function Card({
   children: ReactNode;
   className?: string;
 }) {
-  return (
-    <div
-      className={cn(
-        'rounded-2xl border border-neutral-200 bg-white/70 p-6 shadow-sm backdrop-blur transition dark:border-neutral-800 dark:bg-neutral-900/40',
-        'hover:-translate-y-[1px] hover:shadow-md',
-        className
-      )}
-    >
-      {children}
-    </div>
-  );
+  return <div className={cn(s.card, className)}>{children}</div>;
 }
 
 export function PrimaryButton({
@@ -132,7 +99,7 @@ export function PrimaryButton({
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 dark:bg-neutral-50 dark:text-neutral-900 dark:hover:bg-neutral-200"
+      className={s.primary}
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
     >
@@ -154,7 +121,7 @@ export function GhostButton({
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/60 px-5 py-2.5 text-sm font-medium text-neutral-900 backdrop-blur transition hover:bg-neutral-100/50 dark:border-neutral-800 dark:bg-neutral-900/40 dark:text-neutral-50 dark:hover:bg-neutral-900/60"
+      className={s.secondary}
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
     >
