@@ -234,6 +234,22 @@
   color: var(--muted);
   font-size: 14px;
 }
+.details .cv {
+  width: fit-content;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 600;
+}
+.cv small {
+  font: 500 11px var(--mono);
+  background: var(--wash);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.cv:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
