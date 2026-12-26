@@ -1,0 +1,252 @@
+{
+  "anne-lamort": {
+    "title": "Migration FileMaker vers PostgreSQL | Anne Lamort",
+    "description": "Comment j’ai migré 5 779 fiches clients de FileMaker vers PostgreSQL pour la librairie Anne Lamort, sans doublon au réimport ni perte des corrections.",
+    "headline": ["De FileMaker", "à PostgreSQL"],
+    "lead": "La librairie Anne Lamort devait pouvoir continuer à corriger ses fiches clients après la migration. J’ai conçu un import qu’on peut relancer sans écraser ces corrections.",
+    "stack": ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM"],
+    "caption": "Carnet clients · vérification en production",
+    "steps": [
+      ["5 779", "fiches issues de FileMaker"],
+      ["5 779", "fiches importées et contrôlées"],
+      ["0", "insertion ou mise à jour au second passage"]
+    ],
+    "sections": [
+      {
+        "label": "Contexte",
+        "title": "Un même client, deux fiches possibles",
+        "paragraphs": [
+          "La librairie parisienne vend des livres anciens. Elle envoie aussi des catalogues papier à une sélection de clients. Une même personne peut avoir une fiche historique dans FileMaker et passer une commande sur le nouveau site.",
+          "J’ai réuni le site public et l’application métier dans Next.js, avec PostgreSQL pour les données. Le premier choix a été de garder le carnet de la librairie distinct des données des commandes en ligne. Deux noms proches ne suffisent pas pour conclure qu’il s’agit du même lecteur."
+        ]
+      },
+      {
+        "label": "Migration",
+        "title": "Reconnaître un import déjà effectué",
+        "paragraphs": [
+          "Imaginez qu’après la bascule, une libraire corrige une adresse. Si un second import met systématiquement à jour les fiches existantes, l’ancienne adresse revient. Comparer les valeurs actuelles à celles du fichier d’origine pose le même problème : une correction légitime ressemble à une anomalie.",
+          "J’ai donc conservé pour chaque fiche la référence FileMaker et les empreintes du fichier et de la ligne d’origine. Au démarrage, le script compare ces traces à la source, indépendamment des champs que les libraires peuvent modifier.",
+          "Si aucune trace n’existe, le script importe les fiches par lots dans une seule transaction. Si toutes les traces concordent, il termine sans écrire. En cas d’import partiel ou de divergence, il s’arrête pour permettre une vérification."
+        ]
+      },
+      {
+        "label": "Vérification",
+        "title": "Provoquer une panne avant la bascule",
+        "paragraphs": [
+          "En local, j’ai interrompu l’import après trois lots, soit 750 insertions préparées. PostgreSQL a annulé toute la transaction. Aucune fiche importée n’est restée en base et les commandes existantes n’ont pas changé.",
+          "En production, j’ai vérifié les 5 779 fiches importées, leurs références et leurs empreintes, puis relancé le même import. Le second passage n’a créé ni modifié aucune fiche. C’est le comportement attendu d’un import idempotent."
+        ]
+      },
+      {
+        "label": "Usage",
+        "title": "Imprimer une étiquette ne veut pas dire expédier un catalogue",
+        "paragraphs": [
+          "Dans le back-office, les libraires composent leur catalogue, sélectionnent les destinataires et contrôlent les adresses. L’application génère les planches d’étiquettes au format Word à partir des coordonnées à jour.",
+          "Une planche peut être réimprimée. Seule la confirmation de l’envoi ajoute une entrée à l’historique des destinataires. La librairie peut ainsi retrouver qui a reçu quel catalogue, sans confondre une préparation avec un envoi réel."
+        ]
+      }
+    ]
+  },
+  "numero-k": {
+    "title": "Enchères simultanées avec Fastify et PostgreSQL | Numéro K",
+    "description": "Comment l’API Fastify de Numéro K utilise un verrou transactionnel PostgreSQL pour vérifier les offres simultanées et recalculer la surenchère minimale.",
+    "headline": ["Deux offres,", "un seul prix."],
+    "lead": "Chaque semaine, Numéro K met une bouteille aux enchères. J’ai développé le site et l’API pour que deux offres simultanées soient évaluées l’une après l’autre, au bon prix.",
+    "stack": ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Drizzle ORM"],
+    "caption": "Exemple fictif · deux offres de 105 € · pas de 5 €",
+    "steps": [
+      ["100 €", "prix affiché aux deux membres"],
+      ["105 €", "première offre acceptée"],
+      ["110 €", "nouveau minimum communiqué au second membre"]
+    ],
+    "sections": [
+      {
+        "label": "Contexte",
+        "title": "Enchères simultanées : deux écrans affichent le même prix",
+        "paragraphs": [
+          "Le MVP réunit une vente hebdomadaire, un espace membre et un back-office. J’ai séparé le site Next.js de l’API Fastify dans un même monorepo. Le site affiche le prix et propose un montant. L’API décide si l’offre est recevable.",
+          "Dans l’exemple ci-dessus, deux membres voient 100 € et proposent chacun 105 €. Si les deux requêtes lisent le même prix avant d’enregistrer leur offre, elles risquent de réussir toutes les deux. Or, dès que la première passe, il faut proposer au moins 110 €."
+        ]
+      },
+      {
+        "label": "Décision",
+        "title": "Prendre le verrou avant de relire le prix",
+        "paragraphs": [
+          "Une transaction par offre ne suffit pas, à elle seule, à empêcher deux lectures concurrentes. J’ai utilisé la fonction PostgreSQL pg_advisory_xact_lock avec l’identifiant de la vente. Les requêtes qui demandent le même verrou attendent leur tour.",
+          "Une fois le verrou obtenu, l’API vérifie que l’heure de clôture n’est pas passée. Elle relit ensuite la meilleure offre enregistrée ou, à défaut, le prix de départ. Elle y ajoute le pas minimal et n’insère l’offre que si son montant atteint ce seuil.",
+          "Le verrou est libéré à la fin de la transaction. Ce choix suppose que toutes les écritures d’offres passent par la même règle. Un contrôle limité au bouton du site ne protégerait pas les offres envoyées depuis deux appareils différents."
+        ]
+      },
+      {
+        "label": "Réponse API",
+        "title": "Que reçoit le deuxième membre ?",
+        "paragraphs": [
+          "Dans notre exemple, la seconde requête relit 105 € après validation de la première. Son offre de 105 € est désormais trop basse. L’API répond avec le statut HTTP 409 et précise le nouveau minimum, 110 €. Elle n’enregistre pas cette seconde offre.",
+          "L’ordre dépend de la prise du verrou, pas de l’heure du clic sur chaque appareil. Une seconde offre de 115 €, elle, franchirait le nouveau seuil et serait acceptée si la vente est toujours ouverte."
+        ]
+      },
+      {
+        "label": "Clôture",
+        "title": "Séparer l’enregistrement de l’offre et les e-mails",
+        "paragraphs": [
+          "L’API lance les confirmations Brevo après la transaction. Le traitement d’une autre offre n’a donc pas à attendre le service d’e-mail. Un échec d’envoi n’annule pas une offre déjà enregistrée.",
+          "À la clôture, le classement privilégie le montant le plus élevé puis, à égalité, l’offre enregistrée la plus ancienne. Le back-office permet à l’équipe de publier et de clôturer les ventes, de gérer les membres et de piloter les alertes."
+        ]
+      }
+    ]
+  },
+  "hugues-de-bourbon": {
+    "title": "Paiement Stripe et pièces uniques | Hugues de Bourbon",
+    "description": "Chez Hugues de Bourbon, comment relier paiement Stripe, commande et stock de pièces uniques avec Next.js, des webhooks signés et une transaction PostgreSQL.",
+    "headline": ["Quand la pièce", "est-elle vendue ?"],
+    "lead": "Une lettre autographe se vend une seule fois. Pour Hugues de Bourbon, j’ai relié le paiement Stripe au catalogue et au back-office pour que la validation d’une vente mette à jour la commande et la pièce ensemble.",
+    "stack": ["Next.js", "TypeScript", "Stripe", "PostgreSQL", "Drizzle ORM"],
+    "caption": "Essai en production · paiement réel sur une pièce fictive",
+    "steps": [
+      ["1", "paiement confirmé par Stripe"],
+      ["2", "statuts mis à jour : commande payée et pièce vendue"],
+      ["2", "confirmations reçues, par le client et le marchand"]
+    ],
+    "sections": [
+      {
+        "label": "Disponibilité",
+        "title": "Entre la sélection et le paiement, la pièce peut être réservée",
+        "paragraphs": [
+          "Hugues de Bourbon vend des livres rares, des autographes et des objets d’art. Un client peut ajouter une lettre à sa sélection le matin et revenir la payer le soir. Entre les deux, le marchand a pu la réserver à un autre collectionneur.",
+          "Quand le client passe commande, le serveur relit les pièces, calcule les frais de port par zone et enregistre le détail des prix en centimes. Avant de lancer le paiement, il vérifie à nouveau que la commande est payable et chaque pièce encore disponible. Si l’une d’elles ne l’est plus, le client voit laquelle et le paiement ne démarre pas."
+        ]
+      },
+      {
+        "label": "Paiement",
+        "title": "Une commande, deux chemins de confirmation",
+        "paragraphs": [
+          "Je crée le PaymentIntent Stripe à partir du total enregistré en base. Sa clé d’idempotence est liée à la commande. Si le client revient sur la page de paiement, le serveur retrouve la tentative existante au lieu d’en créer systématiquement une nouvelle.",
+          "Le client peut fermer son navigateur après avoir payé. J’ai donc prévu une confirmation indépendante de la page de retour : une route Next.js vérifie la signature du webhook Stripe et retrouve la commande associée au paiement.",
+          "Si le navigateur revient avant le webhook, le serveur interroge directement Stripe. Il vérifie le succès du paiement et son rattachement à la bonne commande. Les deux chemins appellent la même fonction de validation."
+        ]
+      },
+      {
+        "label": "Stock",
+        "title": "Écrire les deux statuts dans une seule transaction",
+        "paragraphs": [
+          "Dans une transaction PostgreSQL, je marque la commande comme payée, puis je retrouve les pièces par les lignes de commande et les marque comme vendues. Si la seconde écriture échoue, la première est annulée.",
+          "Après la transaction, l’application déclenche les e-mails de confirmation. Le traitement du webhook demande aussi à Next.js de rafraîchir les fiches concernées, les listes du catalogue et le back-office. Le statut de la vente ne dépend pas de la livraison d’un e-mail."
+        ]
+      },
+      {
+        "label": "Vérification",
+        "title": "Tester le refus, l’annulation et le paiement réel",
+        "paragraphs": [
+          "En local, j’ai vérifié qu’un paiement refusé laissait la pièce disponible. J’ai aussi testé une annulation depuis le back-office : le formulaire de paiement disparaît et la tentative Stripe est annulée quand son état le permet.",
+          "Avec Hugues, nous avons ensuite passé une commande réelle de faible montant sur une pièce fictive. Nous avons vérifié le webhook, les deux statuts dans le back-office et les deux e-mails de confirmation.",
+          "Le remboursement du test illustre une dernière distinction : rembourser l’acheteur ne dit rien de la disponibilité physique de l’objet. La remise en vente reste une action manuelle du marchand."
+        ]
+      }
+    ]
+  },
+  "pierre-saunier": {
+    "title": "Recherche multicritère avec Next.js et MySQL | Pierre Saunier",
+    "description": "Comment chercher par auteur, illustrateur ou relieur dans le catalogue de Pierre Saunier : 13 critères, requêtes MySQL et retour à la liste dans Next.js.",
+    "headline": ["Un même nom,", "cinq rôles."],
+    "lead": "Un collectionneur cherche les ouvrages illustrés par un artiste. Mais son nom figure aussi sur des livres qu’il a écrits. Pour la librairie Pierre Saunier, j’ai fait du rôle de chaque personne un critère de recherche.",
+    "stack": ["Next.js", "TypeScript", "MySQL", "Drizzle ORM"],
+    "demo": {
+      "href": "https://pierre-saunier.fr/search-advanced",
+      "label": "Essayer la recherche"
+    },
+    "caption": "Exemple fictif · trois notices publiques d’un même titre",
+    "steps": [
+      ["3", "notices intitulées « Traversées »"],
+      ["2", "ouvrages de Martin"],
+      [
+        "1",
+        "ouvrage de Martin illustré par Dupont, publié à Paris entre 1920 et 1930"
+      ]
+    ],
+    "sections": [
+      {
+        "label": "Recherche",
+        "title": "Un nom suffit pour explorer, pas pour identifier une édition",
+        "paragraphs": [
+          "La librairie gère plus de 10 000 notices. Lors de la refonte du site PHP en Next.js, j’ai conservé deux portes d’entrée sur le catalogue MySQL. La recherche rapide explore le texte des notices et les noms d’auteurs. La recherche avancée permet de formuler une demande bibliographique précise.",
+          "Le formulaire propose 13 critères. Cinq concernent les personnes : auteur, illustrateur, photographe, relieur et dédicataire. Les autres portent sur le titre, le contenu de la notice, l’éditeur, le lieu, les deux bornes de la période de publication et les mentions « Manuscrit » et « Grand Papier »."
+        ]
+      },
+      {
+        "label": "Modèle de données",
+        "title": "Le rôle appartient au lien entre une personne et un ouvrage",
+        "paragraphs": [
+          "Une personne peut écrire un livre et en illustrer un autre. Dans le schéma existant, une table de liaison associe le numéro de l’ouvrage, celui de la personne et son rôle. C’est cette relation que j’interroge.",
+          "Pour trouver un texte de Martin illustré par Dupont, il faut vérifier deux lignes différentes. Demander à une seule ligne de porter à la fois le rôle d’auteur et celui d’illustrateur ne donnerait aucun résultat. Chercher indifféremment les deux noms accepterait aussi les rôles inversés.",
+          "Dans la route Next.js, je construis avec Drizzle ORM une condition SQL EXISTS par rôle renseigné. Chaque condition vérifie le nom et le rôle sur le même numéro d’ouvrage. MySQL combine ces conditions avec les autres filtres et ne retient que les notices publiques."
+        ]
+      },
+      {
+        "label": "Vérification",
+        "title": "Inverser deux rôles pour vérifier la requête",
+        "paragraphs": [
+          "J’ai vérifié la logique de la route sur un jeu de données fictif en mémoire. Sur trois notices publiques intitulées « Traversées », Martin est auteur dans deux cas et illustrateur dans le troisième. Selon le champ où je saisis son nom, je retrouve bien deux notices ou une seule, jamais les trois.",
+          "Si je demande Martin comme auteur et Dupont comme illustrateur à Paris entre 1920 et 1930 inclus, seule la notice de 1930 reste. Celle de 1929 inverse les rôles. Celle de 1942 réunit les bonnes personnes, mais sort de la période.",
+          "La notice retenue est liée à cinq personnes et deux images. Je regroupe les lignes par numéro de fiche avant de renvoyer les résultats. Les cinq relations ne gonflent pas le compteur et deux exemplaires distincts du même titre restent séparés."
+        ]
+      },
+      {
+        "label": "Navigation",
+        "title": "Revenir au bon endroit dans le catalogue",
+        "paragraphs": [
+          "Le formulaire inscrit les critères dans l’URL. Le lecteur peut donc transmettre sa recherche à un autre collectionneur. Dans la liste, il peut trier par année de publication, prix ou ordre d’ajout et afficher dix résultats supplémentaires à la fois.",
+          "Avant d’ouvrir une fiche, l’interface mémorise la recherche, le nombre de résultats visibles et la position de défilement dans la session du navigateur. Au retour, elle réaffiche d’abord assez de notices, puis rétablit la position de lecture."
+        ]
+      }
+    ]
+  },
+  "assistant-genai": {
+    "title": "OCR et IA générative en librairie | Assistant Fiche Livre",
+    "description": "De la quatrième de couverture à trois brouillons éditoriaux : comment j’ai associé Tesseract, Next.js et l’API OpenAI dans un outil pour libraires.",
+    "headline": ["Une source,", "trois textes."],
+    "lead": "Une notice de catalogue doit décrire un livre. Une newsletter doit donner envie de le lire. J’ai conçu un assistant qui part de la même quatrième de couverture, mais adapte la rédaction à chaque support.",
+    "stack": ["Next.js", "TypeScript", "Tesseract OCR", "API OpenAI"],
+    "caption": "Mode fiche produit · à partir du titre, de l’auteur et du texte source",
+    "steps": [
+      ["1", "texte collé ou extrait d’une photo"],
+      ["1", "appel à l’API OpenAI"],
+      ["3", "brouillons à relire et à copier séparément"]
+    ],
+    "sections": [
+      {
+        "label": "Choix éditorial",
+        "title": "Qu’est-ce qui change entre une fiche et une newsletter ?",
+        "paragraphs": [
+          "Dans la presse, j’ai appris à écrire plusieurs textes à partir d’une même matière. En librairie, une quatrième de couverture peut alimenter la fiche du site, sa méta-description et l’annonce du livre aux abonnés. Le travail de réécriture tient autant à ce qu’on enlève qu’à ce qu’on garde.",
+          "Pour la fiche, je demande une présentation factuelle du sujet, du genre et du style. Pour la méta-description, la consigne est de tenir en 160 caractères. Pour la newsletter, je demande un texte court sans formules publicitaires. Le libraire peut aussi choisir deux modes distincts : une note critique ou une traduction vers l’anglais."
+        ]
+      },
+      {
+        "label": "Lecture de la photo",
+        "title": "Extraire le texte avant de solliciter le modèle",
+        "paragraphs": [
+          "Le libraire renseigne le titre et l’auteur, puis colle le texte ou photographie la quatrième de couverture. Dans le second cas, le navigateur redimensionne la photo si son grand côté dépasse 1 500 pixels et la réencode en JPEG.",
+          "Sur le serveur, Tesseract lit le français. Je réunis les mots coupés en fin de ligne et normalise les espaces. La route Next.js transmet au modèle le texte obtenu avec le titre, l’auteur et les consignes. La photo ne fait pas partie de cette requête.",
+          "Si la lecture ne produit aucun texte, l’application demande une source lisible avant tout appel au modèle. Une photo floue peut aussi produire un texte plausible mais erroné : la relecture reste nécessaire."
+        ]
+      },
+      {
+        "label": "Génération",
+        "title": "Trois formats dans une seule réponse",
+        "paragraphs": [
+          "En mode fiche, j’ai choisi un appel unique plutôt que trois requêtes reprenant la même source. Je demande au modèle de délimiter ses réponses par trois repères : FICHE, META et NEWSLETTER.",
+          "Le serveur découpe la réponse à partir de ces repères et renvoie trois champs à React. Chacun a sa propre carte et son bouton de copie. Le libraire peut retenir la notice, écarter la proposition de newsletter et reprendre la méta-description.",
+          "Ce choix a une limite : la séparation dépend du respect des repères. Si l’un manque, un champ peut rester vide. De même, la longueur demandée au modèle reste une consigne éditoriale, pas une validation automatique."
+        ]
+      },
+      {
+        "label": "Vérification",
+        "title": "Tester le traitement sans juger la prose à la place du libraire",
+        "paragraphs": [
+          "J’ai vérifié la route avec des réponses simulées de Tesseract et de l’API OpenAI. Sans titre, sans auteur ou sans texte extrait, la génération ne démarre pas. Avec une entrée complète et une réponse balisée, un seul appel simulé suffit à remplir les trois champs.",
+          "Ce test vérifie la circulation des données, pas la justesse d’un résumé. L’assistant ne publie rien. Avant de diffuser un texte, le libraire peut le comparer au livre, contrôler les noms propres et l’adapter à sa voix."
+        ]
+      }
+    ]
+  }
+}

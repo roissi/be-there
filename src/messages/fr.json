@@ -1,8 +1,14 @@
 {
   "meta": {
-    "title": "Cyril De Graeve — Développeur Fullstack (React / Next.js / Node)",
-    "description": "Développeur fullstack spécialisé Next.js (App Router), back-offices sur-mesure, e-commerce (Stripe), perf/SEO et déploiement VPS.",
-    "keywords": "next.js, react, développeur freelance, paris, seo, stripe"
+    "title": "Cyril De Graeve | Développeur fullstack TypeScript freelance à Paris",
+    "description": "Applications métier, e-commerce et migrations de données avec Next.js, React, Node.js et PostgreSQL. Études de cas et CV. Missions à Paris ou à distance.",
+    "jobTitle": "Développeur fullstack TypeScript freelance",
+    "services": {
+      "applications": "Développement d’applications métier sur mesure",
+      "ecommerce": "Développement de plateformes e-commerce",
+      "mvp": "Conception et développement de MVP",
+      "migration": "Refonte d’applications web et migration de données"
+    }
   },
 
   "nav": {
@@ -16,7 +22,7 @@
   "hero": {
     "headline": "Développeur",
     "emphasis": "fullstack.",
-    "lead": "Je conçois des sites e-commerce et des applications métier sur mesure, de la modélisation des données à la mise en production.",
+    "lead": "Freelance à Paris, je développe des applications métier, des plateformes e-commerce et des MVP, de la modélisation des données à la mise en production.",
     "stack": "TypeScript · Next.js · React · Node.js · PostgreSQL",
     "ctaPrimary": "Prendre un créneau",
     "ctaSecondary": "Voir les études de cas",
@@ -34,14 +40,15 @@
   },
   "sections": {
     "experiences": {
-      "eyebrow": "Preuves",
+      "eyebrow": "Parcours",
       "title": "Expériences sélectionnées"
     },
     "skills": { "eyebrow": "Stack", "title": "Compétences" },
-    "caseStudies": { "eyebrow": "Détails", "title": "Études de cas" },
+    "caseStudies": { "eyebrow": "Projets", "title": "Études de cas" },
     "contact": { "eyebrow": "Je suis à l’écoute", "title": "Contact" }
   },
   "caseStudy": {
+    "read": "Lire l’étude complète",
     "backToExperience": "Retour à l’expérience",
     "expand": "Explorer le projet",
     "collapse": "Replier le projet",
@@ -61,26 +68,26 @@
     "title": "Comment je travaille",
     "scope": {
       "title": "Cadrage",
-      "description": "Je pars de vos gestes métier et de vos outils actuels. Ensemble, on fixe les priorités de la première version."
+      "description": "Je pars des besoins des utilisateurs et des contraintes de votre équipe. Ensemble, on choisit ce qu’on livre en premier."
     },
     "design": {
       "title": "Architecture",
-      "description": "Je modélise les données et les règles métier, puis je choisis les outils adaptés à vos contraintes."
+      "description": "Je modélise les données et les règles métier. En cas de refonte, je prépare la migration et les contrôles à effectuer."
     },
     "build": {
       "title": "Développement",
-      "description": "Je construis chaque parcours, de l’interface à la base de données. Vous le testez sur des cas réels."
+      "description": "Je développe en autonomie ou au sein de votre équipe, en français ou en anglais. Je peux aussi reprendre une base de code existante."
     },
     "launch": {
       "title": "Mise en production",
-      "description": "Je déploie l’application, vérifie les parcours clés et accompagne votre équipe dans la prise en main."
+      "description": "Je déploie l’application sur Linux, vérifie les parcours critiques et accompagne votre équipe dans la prise en main."
     }
   },
   "contactSection": {
-    "headline": "Discutons de vos besoins.",
-    "lead": "Réponse rapide. Je peux cadrer, proposer une approche, et livrer proprement (code + déploiement).",
-    "ctaCalendly": "Calendly",
-    "ctaEmail": "Email"
+    "headline": "Un produit à lancer, une équipe à renforcer ?",
+    "lead": "Parlons de la mission, de votre stack et de la date de démarrage. J’interviens à Paris ou à distance.",
+    "ctaCalendly": "Prendre RDV",
+    "ctaEmail": "M’écrire"
   },
   "footer": "© {year} Cyril De Graeve",
   "timeline": {
@@ -90,7 +97,7 @@
   },
   "experiences": [
     {
-      "title": "Développeur Fullstack JavaScript & Architecte Produit",
+      "title": "Développeur fullstack TypeScript & architecte produit",
       "org": "Librairie Anne Lamort",
       "study": "anne-lamort",
       "period": "2026",
@@ -118,7 +125,7 @@
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & Architecte Produit",
+      "title": "Développeur fullstack TypeScript & architecte produit",
       "org": "Hugues de Bourbon",
       "study": "hugues-de-bourbon",
       "period": "2026",
@@ -140,15 +147,15 @@
         "VPS"
       ],
       "points": [
-        "Conception et développement d’une plateforme e-commerce métier pour marchand expert : catalogue, fiches pièces, sélection et tunnel de commande.",
-        "Back-office sur-mesure : gestion des pièces, images, statuts, mise en avant home, abonnés, commandes et newsletters.",
-        "Implémentation du paiement Stripe avec PaymentIntent, webhook signé, statuts de commande et passage automatique des pièces en vendues.",
-        "Module newsletter opérationnel via Brevo : brouillons, sélection de pièces, envoi test, envoi par lots, suivi des livraisons et désinscriptions.",
-        "Déploiement VPS : PostgreSQL, uploads d’images, build Next.js, service systemd, reverse-proxy Nginx et mise en production."
+        "Conception d’une plateforme e-commerce pour un marchand d’art spécialisé dans les livres rares et les autographes.",
+        "Back-office sur mesure pour gérer les pièces, leurs photos et leur disponibilité, les commandes et les demandes d’expertise.",
+        "Paiement Stripe avec PaymentIntent et mise à jour du stock à réception d’un webhook signé.",
+        "Intégration de Brevo : sélection des pièces, préparation des campagnes, envoi de tests, diffusion par lots et suivi des désinscriptions.",
+        "Déploiement sur VPS Linux avec PostgreSQL, systemd et Nginx en reverse proxy."
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & Architecte Produit",
+      "title": "Développeur fullstack TypeScript & architecte produit",
       "org": "Numéro K (Kefir)",
       "study": "numero-k",
       "period": "2026",
@@ -169,15 +176,15 @@
         "VPS"
       ],
       "points": [
-        "Conception et développement d’un MVP e-commerce complet: enchère hebdomadaire, espace membre et back-office admin.",
-        "Architecture monorepo (apps web + api) avec séparation claire des responsabilités et workflow de livraison rapide.",
-        "Implémentation des règles métier critiques d’enchères (incrément minimal, tie-break temporel, clôture automatique des enchères expirées).",
-        "Gestion de la concurrence des offres via sérialisation transactionnelle PostgreSQL (`pg_advisory_xact_lock`) pour fiabiliser le prix courant.",
-        "Intégration des notifications transactionnelles (ouverture, clôture, actu) via templates Brevo et outillage d’admin."
+        "Conception et développement d’un MVP e-commerce : enchère hebdomadaire, espace membre et back-office.",
+        "Séparation du site Next.js et de l’API Fastify au sein d’un monorepo.",
+        "Gestion du montant minimal de surenchère, des égalités et de la clôture automatique des ventes.",
+        "Traitement des offres simultanées avec un verrou transactionnel PostgreSQL (pg_advisory_xact_lock).",
+        "Envoi des alertes d’ouverture et de clôture via Brevo depuis le back-office."
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & DevOps",
+      "title": "Développeur fullstack TypeScript & DevOps",
       "org": "Librairie J.-F. Fourcade",
       "period": "2025 - 2026",
       "link": {
@@ -197,18 +204,17 @@
         "Nginx"
       ],
       "points": [
-        "Refonte intégrale (Front + Back) du site de la prestigieuse librairie (Paris, Le Marais).",
-        "Implémentation e-commerce “livres rares” : catalogue, recherche avancée, pages publiques SSR, perf/SEO.",
-        "Back-office sur-mesure : gestion catalogue + images + logique métier + sécurité admin.",
-        "Déploiement VPS : reverse-proxy, SSL, process manager, durcissement pragmatique et maintenance.",
-        "Mise en ligne prochainement (démo sur demande)."
+        "Refonte du site de la librairie du Marais avec Next.js, TypeScript et MySQL.",
+        "Catalogue de livres rares avec recherche multicritère et rendu côté serveur pour le référencement.",
+        "Back-office pour gérer les ouvrages, les images et les sélections en vitrine.",
+        "Intégration du paiement en ligne avec Stripe et déploiement sur VPS avec Nginx."
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & GenAI",
-      "org": "Assistant GenAI",
+      "title": "Développeur fullstack TypeScript & IA générative",
+      "org": "Assistant IA « Fiche Livre »",
       "study": "assistant-genai",
-      "period": "2025",
+      "period": "2025 - 2026",
       "link": {
         "label": "Repo GitHub",
         "href": "https://github.com/roissi/assistance_librairie-ai"
@@ -223,16 +229,16 @@
         "OpenLibrary Covers API"
       ],
       "points": [
-        "Génération de contenus éditoriaux (fiche produit, SEO, newsletter, critique, traduction).",
-        "Flux texte ou photo → OCR → nettoyage/parsing structuré → rendu prêt à copier.",
-        "Routes dédiées /api/generate + /api/cover, prompts spécialisés par mode."
+        "Développement d’un assistant de rédaction pour les professionnels du livre avec Next.js et l’API OpenAI.",
+        "Extraction du texte d’une photo par OCR avec Tesseract et préparation de contenus par format : notice, newsletter, critique ou traduction.",
+        "Création des routes /api/generate et /api/cover pour la génération de texte et la recherche de couvertures par ISBN."
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & DevOps",
+      "title": "Développeur fullstack TypeScript & DevOps",
       "org": "Librairie Pierre Saunier",
       "study": "pierre-saunier",
-      "period": "2025",
+      "period": "2025 - 2026",
       "link": { "label": "Site", "href": "https://www.pierre-saunier.fr" },
       "tech": [
         "Next.js (App Router)",
@@ -248,14 +254,15 @@
         "Let’s Encrypt"
       ],
       "points": [
-        "Refonte d’un site PHP/MySQL vers une stack moderne, en respectant l’âme graphique de la célèbre librairie (Paris, Saint-André-des-Arts).",
-        "Back-office sur-mesure : gestion catalogue, images, sélection « vitrine », sécurité admin.",
-        "E-commerce : panier + paiement (CB / Apple Pay / Google Pay) via Stripe.",
-        "Déploiement SSH et config VPS, Nginx, Node, PM2"
+        "Refonte du site PHP de la librairie avec Next.js et MySQL, en préservant son identité visuelle.",
+        "Moteur de recherche multicritère pour distinguer les rôles des personnes associées à chaque ouvrage et croiser les données bibliographiques.",
+        "Back-office sur mesure pour gérer plus de 10 000 notices, les images et la vitrine.",
+        "Intégration du panier et du paiement Stripe par carte, Apple Pay ou Google Pay.",
+        "Configuration et déploiement sur VPS avec Nginx, Node.js et PM2."
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & DevOps",
+      "title": "Développeur fullstack JavaScript & DevOps",
       "org": "Serious Publishing",
       "period": "2024 - 2025",
       "link": { "label": "Site", "href": "https://www.serious-publishing.fr" },
@@ -278,7 +285,7 @@
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript",
+      "title": "Développeur fullstack TypeScript",
       "org": "Codeberry",
       "period": "2024",
       "link": null,
@@ -296,13 +303,13 @@
         "Jira API"
       ],
       "points": [
-        "Participation au MVP d’un SaaS générant des Pull Requests depuis des tickets Jira/Linear.",
-        "Intégration Jira : récupération de tickets, stockage (table jira_issues), synchro labels.",
-        "Livraison rapide d’une base de démo fonctionnelle en 5 jours."
+        "Contribution au MVP d’un SaaS qui génère des pull requests à partir de tickets Jira ou Linear.",
+        "Intégration de l’API Jira pour importer les tickets, les enregistrer en base et synchroniser les libellés.",
+        "Première démo fonctionnelle livrée en cinq jours."
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & DevOps",
+      "title": "Développeur fullstack JavaScript & DevOps",
       "org": "Sajin Photo",
       "period": "2024",
       "link": null,
@@ -326,7 +333,7 @@
       ]
     },
     {
-      "title": "Développeur Front-end + DevOps",
+      "title": "Développeur front-end & DevOps",
       "org": "Clairios",
       "period": "2024",
       "link": null,
@@ -346,7 +353,7 @@
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript & Copywriter",
+      "title": "Développeur fullstack JavaScript & copywriter",
       "org": "Hyper-Free",
       "period": "2023 — 2025",
       "link": {
@@ -370,7 +377,7 @@
       ]
     },
     {
-      "title": "Développeur Fullstack JavaScript",
+      "title": "Développeur fullstack JavaScript",
       "org": "Artificial Life Coach",
       "period": "2023",
       "link": {
@@ -403,13 +410,13 @@
       "link": null,
       "tech": ["React", "Next.js", "TypeScript", "i18n", "Sanity", "Jest"],
       "points": [
-        "Internationalisation et adaptation de contenus (FR) sur une base existante.",
-        "Tests et validation : Mise en place de tests unitaires avec Jest pour vérifier le bon fonctionnement des composants multilingues.",
-        "Collaboration internationale + pair programming (anglais au quotidien)."
+        "Internationalisation de composants React dans une application Next.js existante et adaptation des contenus en français.",
+        "Écriture de tests unitaires avec Jest pour les composants multilingues.",
+        "Pair programming au sein d’une équipe internationale, avec l’anglais comme langue de travail."
       ]
     },
     {
-      "title": "Product Owner & Développeur Back-end",
+      "title": "Product Owner & développeur back-end",
       "org": "J’adopte un humain (projet de fin de formation)",
       "period": "2021",
       "link": null,
@@ -431,8 +438,8 @@
       ]
     },
     {
-      "title": "Journaliste / Éditeur & Rédacteur en chef / Copywriter",
-      "org": "Divers titres presse Culture et Nouvelles technos (web & kiosque)",
+      "title": "Journaliste, éditeur, rédacteur en chef et copywriter",
+      "org": "Presse culturelle et technologique",
       "period": "2000 - 2015",
       "link": null,
       "tech": [
@@ -444,7 +451,7 @@
         "Culture/Tech"
       ],
       "points": [
-        "15 ans d’expérience : écrire, structurer, convaincre — utile pour produit, contenu, UX."
+        "Quinze ans dans la presse écrite et en ligne. J’en garde le goût de l’interview et l’habitude d’expliquer des sujets techniques à des publics différents."
       ]
     }
   ],
@@ -455,7 +462,7 @@
       "client": "Migration FileMaker et gestion des catalogues papier",
       "period": "2026",
       "href": "https://anne-lamort.com/",
-      "summary": "De FileMaker à une application métier pour librairie ancienne. Le fonds et le carnet clients repris dans PostgreSQL servent à préparer et à suivre les envois de catalogues papier.",
+      "summary": "J’ai migré les données de FileMaker vers PostgreSQL. Dans la nouvelle application métier, les libraires gèrent le fonds, composent les catalogues papier et suivent les envois.",
       "tech": ["Next.js (App Router)", "TypeScript", "PostgreSQL", "Drizzle ORM", "FileMaker"],
       "context": [
         "Reprendre les ouvrages, leurs photos et le carnet clients en préservant les références et l’historique de la librairie.",
@@ -467,18 +474,18 @@
         "Enregistrement des envois confirmés dans l’historique des fiches clients concernées."
       ],
       "outcome": [
-        "5 779 fiches clients FileMaker importées et contrôlées en production.",
-        "Rejeu de l’import clients validé sans doublon ni modification des fiches déjà importées.",
-        "Préparation des envois papier et consultation de leur historique depuis le même outil."
+        "5 779 fiches clients vérifiées en production. Aucun doublon lors du réimport.",
+        "Le réimport laisse intactes les fiches clients déjà migrées.",
+        "Les libraires retrouvent sur chaque fiche les catalogues envoyés au client."
       ]
     },
     {
       "slug": "hugues-de-bourbon",
       "name": "Hugues de Bourbon",
-      "client": "Plateforme métier complète + e-commerce + back-office",
+      "client": "Vente de pièces uniques et gestion du stock",
       "period": "2026",
       "href": "https://huguesdebourbon.com/",
-      "summary": "Conception et développement d’une plateforme métier complète pour marchand expert : catalogue éditorial, back-office, paiement Stripe, emails et newsletter.",
+      "summary": "Pour ce marchand d’art, j’ai réuni la vente en ligne et la gestion des pièces uniques dans une application Next.js. Le même back-office sert à traiter les commandes et à préparer les newsletters.",
       "tech": [
         "Next.js 15 App Router",
         "React 19",
@@ -492,31 +499,27 @@
         "Nginx"
       ],
       "context": [
-        "Transformer une activité de marchand expert en outil web complet, public et administrable.",
-        "Gérer des pièces uniques avec statuts sensibles : disponible, réservée, vendue, indisponible.",
-        "Donner au client de l’autonomie sur le catalogue, les visuels, les commandes, les abonnés et les newsletters."
+        "Distinguer les pièces disponibles, réservées, vendues ou retirées de la vente.",
+        "Permettre au marchand de gérer son catalogue et ses campagnes sans intervention technique."
       ],
       "build": [
-        "Catalogue public structuré : catégories, sous-catégories, thèmes, fiches pièces, recherche simple et recherche avancée.",
-        "Back-office protégé par rôle admin : gestion des pièces, images, statuts, mise en avant home, commandes et abonnés.",
-        "Tunnel e-commerce : sélection, frais de livraison par zone, Stripe PaymentIntent, webhook signé et suivi des statuts.",
-        "Automatisation métier : passage automatique des pièces en vendues après paiement validé, emails transactionnels et demandes d’expertise.",
-        "Module newsletter Brevo : brouillons, sélection de pièces, envoi test, envoi par lots, suivi des livraisons et désinscriptions.",
-        "Déploiement VPS : PostgreSQL, uploads d’images, build Next.js, service systemd, reverse-proxy Nginx."
+        "Catalogue avec recherche multicritère et sélection des pièces à afficher en page d’accueil.",
+        "Calcul des frais de port par zone, paiement Stripe et vérification de la signature des webhooks.",
+        "Back-office pour les commandes, les demandes d’expertise et les campagnes Brevo, avec envoi par lots et suivi des livraisons."
       ],
       "outcome": [
-        "Plateforme exploitable en production, couvrant le site public et les opérations internes.",
-        "Client autonome sur les tâches quotidiennes : catalogue, commandes, newsletter, demandes entrantes.",
-        "Socle technique cohérent pour faire évoluer le projet sans multiplier les outils externes."
+        "Dès que Stripe confirme le paiement par webhook signé, la pièce passe automatiquement au statut « Vendue ».",
+        "Le marchand peut composer une newsletter à partir des pièces du catalogue et suivre sa diffusion.",
+        "Il retrouve les commandes et les demandes d’expertise dans le même outil."
       ]
     },
     {
       "slug": "numero-k",
       "name": "Numéro K",
-      "client": "MVP e-commerce aux enchères + espace membre + admin",
+      "client": "Enchères en ligne et gestion des offres concurrentes",
       "period": "2026",
       "href": "https://numerok-paris.fr/",
-      "summary": "Conception et développement d’un produit e-commerce complet basé sur une enchère hebdomadaire, avec règles métier strictes, back-office admin et notifications transactionnelles.",
+      "summary": "J’ai développé le MVP d’une plateforme d’enchères hebdomadaires avec Next.js et Fastify. Le défi : calculer le prix courant quand plusieurs membres enchérissent au même instant.",
       "tech": [
         "Next.js 15 App Router",
         "React 19",
@@ -527,29 +530,27 @@
         "Brevo API"
       ],
       "context": [
-        "Créer un MVP crédible rapidement, sans compromis sur la robustesse métier.",
-        "Gérer un flux sensible aux accès concurrents (offres simultanées) avec des règles d’enchère strictes."
+        "Vérifier chaque offre par rapport au dernier prix et au montant minimal de surenchère.",
+        "Départager les offres à égalité et clôturer les enchères à l’heure prévue."
       ],
       "build": [
-        "Architecture monorepo (web + API) pour séparer clairement les responsabilités et accélérer les itérations.",
-        "Implémentation des règles critiques d’enchères : incrément minimal, tie-break temporel, clôture automatique des enchères expirées.",
-        "Sérialisation transactionnelle des offres concurrentes via `pg_advisory_xact_lock` pour garantir la cohérence du prix courant.",
-        "Back-office admin : création/publication/clôture d’enchères, gestion membres, pilotage des alertes email.",
-        "Notifications transactionnelles Brevo (ouverture, clôture, actu) avec templates versionnés."
+        "Application Next.js et API Fastify distinctes dans un même monorepo.",
+        "Traitement des offres d’une même enchère dans des transactions successives (pg_advisory_xact_lock).",
+        "Clôture automatique des ventes et alertes d’ouverture et de clôture via Brevo."
       ],
       "outcome": [
-        "MVP fullstack exploitable de bout en bout avec parcours public, membre et admin.",
-        "Fiabilité métier renforcée sur le coeur du produit (enchères concurrentes).",
-        "Base technique saine pour scaler fonctionnellement (itérations produit rapides)."
+        "Un verrou PostgreSQL permet à l’API de vérifier chaque offre par rapport au dernier prix validé.",
+        "À montant égal, l’heure de dépôt départage les offres.",
+        "L’équipe publie et clôture les enchères, gère les membres et pilote les alertes depuis le back-office."
       ]
     },
     {
       "slug": "pierre-saunier",
       "name": "Librairie Pierre Saunier",
-      "client": "Refonte + e-commerce + back-office",
-      "period": "2025",
+      "client": "Recherche multicritère dans un catalogue de livres rares",
+      "period": "2025 - 2026",
       "href": "https://www.pierre-saunier.fr",
-      "summary": "Refonte d’un site librairie (PHP/MySQL) vers une plateforme moderne, avec back-office et paiement Stripe.",
+      "summary": "Sur plus de 10 000 notices, comment retrouver les livres qu’une personne a illustrés et non ceux qu’elle a écrits ? Lors de la refonte du site en Next.js, j’ai développé une recherche par rôle sur la base MySQL existante.",
       "tech": [
         "Next.js App Router",
         "TypeScript",
@@ -559,44 +560,41 @@
         "Nginx/PM2"
       ],
       "context": [
-        "Site existant à moderniser sans casser l’identité visuelle.",
-        "Besoin d’une administration robuste pour gérer catalogue (+ 10 000 références), images, vitrine et ventes."
+        "Distinguer l’auteur, l’illustrateur, le photographe, le relieur et le dédicataire d’un ouvrage.",
+        "Croiser les noms avec un lieu d’édition, une période ou un mot de la notice."
       ],
       "build": [
-        "Front public + logique métier fullstack dans Next.js (SSR, server actions/handlers).",
-        "Back-office sur-mesure : CRUD catalogue, images, mise en avant « vitrine », sécurisation admin.",
-        "Côté données : schéma typé, migrations, optimisation pragmatique (structures + index).",
-        "Parcours e-commerce complet : panier, commande, paiement Stripe (CB + wallets).",
-        "Déploiement VPS : Nginx, SSL, process manager, mise en ligne stable et maintenable."
+        "Deux parcours : recherche rapide en texte intégral et formulaire avancé.",
+        "Requête MySQL construite avec Drizzle ORM, avec une condition EXISTS par rôle demandé.",
+        "Regroupement par numéro de fiche et restitution des auteurs et des photos."
       ],
       "outcome": [
-        "Autonomie client : gestion du catalogue et des visuels sans friction.",
-        "Base saine pour itérer vite (recherche, SEO, nouvelles features produit).",
-        "Stack homogène : moins de complexité, plus de fiabilité."
+        "13 critères de recherche, dont 5 rôles distincts. Un ouvrage apparaît une seule fois, même s’il a plusieurs auteurs.",
+        "Le lecteur peut partager sa recherche par URL et trier les résultats par année, prix ou ordre d’ajout.",
+        "Au retour d’une fiche, il retrouve le nombre de résultats affichés et sa position dans la liste."
       ]
     },
     {
       "slug": "assistant-genai",
-      "name": "Assistant GenAI “Fiche Livre”",
-      "client": "Automatisation éditoriale (livre)",
-      "period": "2025",
+      "name": "Assistant IA « Fiche Livre »",
+      "client": "Reconnaissance de texte et génération de contenus",
+      "period": "2025 - 2026",
       "href": "https://assist.cyrildegraeve.dev",
-      "summary": "Outil GenAI pour produire des contenus éditoriaux prêts à publier à partir d’une 4e de couverture (texte ou photo).",
+      "summary": "Le libraire indique le titre et l’auteur, puis colle le texte ou photographie la quatrième de couverture. J’ai associé Tesseract à l’API OpenAI pour adapter cette source à plusieurs usages éditoriaux.",
       "tech": ["Next.js App Router", "OpenAI API", "OCR", "TypeScript"],
       "context": [
-        "Cas d’usage « métier » : libraires / bibliothécaires / éditeurs.",
-        "Objectif : réduire drastiquement le temps de rédaction tout en standardisant la qualité."
+        "Éviter de ressaisir le texte d’une quatrième de couverture.",
+        "Adapter le même texte à plusieurs usages éditoriaux en librairie, en bibliothèque ou chez un éditeur."
       ],
       "build": [
-        "Pipeline texte ou photo → OCR → nettoyage → extraction → génération multi-formats.",
-        "Prompts spécialisés selon le besoin (fiche produit + SEO + newsletter, critique, traduction).",
-        "Réponses structurées + parsing pour obtenir un rendu propre, copiable, immédiatement utilisable.",
-        "Récupération automatique de jaquettes via ISBN (enrichissement rapide).",
-        "UI minimaliste, rapide, pensée pour un usage quotidien sur desktop/mobile."
+        "Saisie de texte ou extraction par OCR depuis une photo, puis nettoyage du texte.",
+        "Consignes distinctes pour les fiches produit, le SEO, les newsletters, les critiques et la traduction.",
+        "Mise en forme des réponses et recherche de la couverture par ISBN via Open Library."
       ],
       "outcome": [
-        "Production de contenus cohérents en quelques secondes, depuis une seule source.",
-        "Démo convaincante pour prospects : valeur immédiate, usage clair, résultats visibles."
+        "Un seul appel au modèle prépare trois textes à relire séparément : fiche produit, méta-description et newsletter.",
+        "Le libraire peut relire et copier chaque proposition sans ressaisir le texte source.",
+        "Il peut aussi retrouver la couverture du livre à partir de son ISBN."
       ]
     }
   ],
@@ -621,12 +619,12 @@
         "Node.js",
         "Fastify",
         "Express",
-        "REST APIs",
-        "Auth (Better Auth / NextAuth / JWT)",
+        "API REST",
+        "Authentification (Better Auth, NextAuth, JWT)",
         "Server Actions / Route Handlers",
         "Stripe (PaymentIntent / webhooks)",
         "Brevo API (emails transactionnels et newsletters)",
-        "Uploads + images (Sharp)"
+        "Traitement d’images (Sharp)"
       ]
     },
     {
@@ -635,14 +633,14 @@
         "PostgreSQL",
         "MySQL",
         "Drizzle ORM",
-        "Concurrence transactionnelle (pg_advisory_xact_lock)",
-        "Supabase (usage)",
-        "Modélisation + relations + migrations",
-        "Migration de données legacy"
+        "Verrous transactionnels PostgreSQL",
+        "Supabase",
+        "Modélisation relationnelle",
+        "Migration de données legacy (FileMaker, MySQL)"
       ]
     },
     {
-      "title": "DevOps",
+      "title": "DevOps et tests",
       "items": [
         "Monorepo (pnpm workspaces)",
         "VPS Linux",
@@ -650,17 +648,17 @@
         "Caddy",
         "SSL (Let’s Encrypt)",
         "PM2",
-        "Hardening « pragmatique »",
+        "Sécurisation des serveurs Linux",
         "Tests unitaires (Jest)"
       ]
     },
     {
-      "title": "GenAI",
+      "title": "IA générative",
       "items": [
-        "OpenAI API",
-        "Prompting orienté outputs",
-        "OCR (workflow)",
-        "Automatisation de contenus"
+        "API OpenAI",
+        "Conception de prompts",
+        "Reconnaissance de texte (OCR, Tesseract)",
+        "Automatisation éditoriale"
       ]
     },
     {

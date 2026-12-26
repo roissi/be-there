@@ -1,0 +1,252 @@
+{
+  "anne-lamort": {
+    "title": "FileMaker to PostgreSQL migration | Anne Lamort",
+    "description": "How I migrated 5,779 customer records from FileMaker to PostgreSQL for Anne Lamort and verified that rerunning the import preserved staff edits.",
+    "headline": ["From FileMaker", "to PostgreSQL"],
+    "lead": "The team at Librairie Anne Lamort needed to keep updating customer records after the migration. I designed an import that could run again without overwriting their edits.",
+    "stack": ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM"],
+    "caption": "Customer records · production checks",
+    "steps": [
+      ["5,779", "records from FileMaker"],
+      ["5,779", "records imported and verified"],
+      ["0", "inserts or updates on the second run"]
+    ],
+    "sections": [
+      {
+        "label": "Context",
+        "title": "One bookshop, two kinds of customer record",
+        "paragraphs": [
+          "Librairie Anne Lamort is an antiquarian bookshop in Paris. As well as selling rare books, it sends printed catalogues to selected customers. The same person might have a long-standing FileMaker record and place an order on the new website.",
+          "I built the public site and the internal tools in one Next.js application backed by PostgreSQL. I kept the bookshop’s customer directory separate from the online order records. Similar names alone aren’t enough to establish that two records belong to the same reader."
+        ]
+      },
+      {
+        "label": "Migration",
+        "title": "Recognising a previous import",
+        "paragraphs": [
+          "Suppose a bookseller corrects an address after the migration. An import that updates existing rows on every run would put the old address back. Comparing live values against the original file would also flag that legitimate change as a mismatch.",
+          "For each customer I kept the FileMaker reference and fingerprints of both the source file and the original row. The script checks those against the input, independently of the fields that staff can edit.",
+          "If no records from the source exist, the script inserts the rows in batches inside a single transaction. If every reference and fingerprint matches, it finishes without writing. A partial import or a mismatch stops the process for review."
+        ]
+      },
+      {
+        "label": "Verification",
+        "title": "Testing a failure before going live",
+        "paragraphs": [
+          "In a local test, I interrupted the import after three batches, with 750 inserts pending. PostgreSQL rolled back the entire transaction. No imported records remained and existing orders were untouched.",
+          "In production, I verified all 5,779 imported records, their references and their fingerprints. I then ran the same import again. It created no duplicates and updated no records. That’s what idempotence meant for this migration."
+        ]
+      },
+      {
+        "label": "In use",
+        "title": "Printing a label is not the same as sending a catalogue",
+        "paragraphs": [
+          "Staff compile a catalogue, select recipients and review their addresses in the admin interface. The application uses the latest contact details to produce sheets of address labels in Word format.",
+          "Staff can print labels as often as needed. Only confirming dispatch adds the mailing to each recipient’s history. The team can look up who was sent which catalogue without mistaking a print run for a dispatch."
+        ]
+      }
+    ]
+  },
+  "numero-k": {
+    "title": "Concurrent bids with Fastify and PostgreSQL | Numéro K",
+    "description": "How I used a PostgreSQL transaction-level lock in Numéro K’s Fastify API to check concurrent bids against the latest accepted price.",
+    "headline": ["Two bids,", "one price."],
+    "lead": "Numéro K auctions one bottle each week. I built the website and API so that bids arriving at the same time are checked in sequence against the latest accepted price.",
+    "stack": ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Drizzle ORM"],
+    "caption": "Illustrative example · two €105 bids · €5 increment",
+    "steps": [
+      ["€100", "price shown to both members"],
+      ["€105", "first bid accepted"],
+      ["€110", "new minimum returned to the second bidder"]
+    ],
+    "sections": [
+      {
+        "label": "Context",
+        "title": "Concurrent bids: two screens show the same price",
+        "paragraphs": [
+          "The MVP includes a weekly auction, a members’ area and an admin dashboard. I kept the Next.js site and Fastify API separate within a single monorepo. The site displays the price and suggests a bid. The API decides whether to accept it.",
+          "In the example above, both members see €100 and bid €105. If both requests read the same price before either writes a bid, both might succeed. But once the first bid goes through, the minimum is €110."
+        ]
+      },
+      {
+        "label": "Decision",
+        "title": "Take the lock before reading the price",
+        "paragraphs": [
+          "Giving each bid its own transaction doesn’t by itself prevent concurrent reads. I used the PostgreSQL function pg_advisory_xact_lock with the auction ID as its key. Requests that ask for the same lock wait their turn.",
+          "Once it holds the lock, the API checks the closing time. It then reads the highest recorded bid, falling back to the starting price if there are no bids yet. It adds the minimum increment and only inserts the bid if it meets that threshold.",
+          "The lock is released when the transaction ends. This approach depends on every bid writer following the same rule. A check on the website’s submit button alone wouldn’t protect against two people bidding from different devices."
+        ]
+      },
+      {
+        "label": "API response",
+        "title": "What does the second bidder get back?",
+        "paragraphs": [
+          "In this example, the second request reads €105 after the first transaction commits. The second €105 bid is now too low. The API returns HTTP 409 with the new minimum of €110 and doesn’t record the bid.",
+          "The order depends on which request acquires the lock first, not on the time of the click on each device. A second bid of €115 would clear the new threshold and be accepted if the auction were still open."
+        ]
+      },
+      {
+        "label": "Closing",
+        "title": "Keep email delivery outside the transaction",
+        "paragraphs": [
+          "The API sends confirmations through Brevo after the transaction ends. Other bids don’t have to wait for the email service, and an email failure doesn’t undo a recorded bid.",
+          "When the auction closes, the highest bid wins. If amounts are equal, the earliest recorded bid takes precedence. Staff use the admin dashboard to publish and close auctions, manage members and control alerts."
+        ]
+      }
+    ]
+  },
+  "hugues-de-bourbon": {
+    "title": "Stripe payments for one-off items | Hugues de Bourbon",
+    "description": "How I connected Stripe payments to orders and stock for Hugues de Bourbon using Next.js, signed webhooks and a PostgreSQL transaction.",
+    "headline": ["When is an", "item sold?"],
+    "lead": "An autograph is a one-off. For Hugues de Bourbon, I connected Stripe payments to the catalogue and admin dashboard so that confirming a sale updates the order and the item together.",
+    "stack": ["Next.js", "TypeScript", "Stripe", "PostgreSQL", "Drizzle ORM"],
+    "caption": "Production test · live payment for a test item",
+    "steps": [
+      ["1", "payment confirmed by Stripe"],
+      ["2", "statuses updated together: order paid and item sold"],
+      ["2", "confirmations received, one by the buyer and one by the dealer"]
+    ],
+    "sections": [
+      {
+        "label": "Availability",
+        "title": "An item can be reserved between selection and payment",
+        "paragraphs": [
+          "Hugues de Bourbon sells rare books, autographs and works of art. A buyer might add a letter to their selection in the morning and return to pay that evening. By then the dealer may have reserved it for another collector.",
+          "When the buyer places an order, the server retrieves the items, calculates shipping by zone and records the price breakdown in cents. Before starting payment, it checks again that the order can be paid and every item is still available. If an item is unavailable, the buyer sees which one and payment doesn’t start."
+        ]
+      },
+      {
+        "label": "Payment",
+        "title": "One order, two ways to confirm payment",
+        "paragraphs": [
+          "I create the Stripe PaymentIntent from the total stored in the database and use an idempotency key tied to the order. When a buyer returns to checkout, the server retrieves the existing payment attempt rather than starting a new one each time.",
+          "The buyer might close the browser after paying. I needed a confirmation path independent of the return page, so a Next.js route verifies the Stripe webhook signature and identifies the order linked to the payment.",
+          "If the browser returns before the webhook arrives, the server asks Stripe directly. It checks that payment succeeded and belongs to the right order. Both paths call the same confirmation function."
+        ]
+      },
+      {
+        "label": "Inventory",
+        "title": "Update both statuses in a single transaction",
+        "paragraphs": [
+          "Within a PostgreSQL transaction, I mark the order as paid, look up the pieces through the order lines and mark them as sold. If the second update fails, the first one rolls back too.",
+          "The application triggers confirmation emails after the transaction. The webhook handler also asks Next.js to refresh the affected item pages, catalogue listings and admin screens. The recorded sale doesn’t depend on an email reaching its recipient."
+        ]
+      },
+      {
+        "label": "Verification",
+        "title": "Testing a decline, a cancellation and a live payment",
+        "paragraphs": [
+          "In local tests, a declined payment left the item available. I also cancelled an order from the admin dashboard. The payment form disappeared and the application cancelled the Stripe payment attempt when its status allowed it.",
+          "Hugues and I then placed a low-value order for a test item in production. We checked the live Stripe webhook, both statuses in the dashboard and the two confirmation emails.",
+          "Refunding the test payment highlighted a final distinction. Returning the buyer’s money says nothing about whether the dealer has the object back. The dealer decides when to put it back on sale."
+        ]
+      }
+    ]
+  },
+  "pierre-saunier": {
+    "title": "Advanced catalogue search with Next.js and MySQL | Pierre Saunier",
+    "description": "How I built advanced search for Pierre Saunier’s rare book catalogue with 13 search criteria, role-specific MySQL queries and a way back to the same results.",
+    "headline": ["One name,", "five roles."],
+    "lead": "A collector wants books illustrated by a particular artist. Searching for the name alone can also bring up books the artist wrote. For Librairie Pierre Saunier, I made each person’s role searchable.",
+    "stack": ["Next.js", "TypeScript", "MySQL", "Drizzle ORM"],
+    "demo": {
+      "href": "https://pierre-saunier.fr/search-advanced",
+      "label": "Try advanced search"
+    },
+    "caption": "Illustrative example · three public entries for the same title",
+    "steps": [
+      ["3", "entries for the title “Traversées”"],
+      ["2", "with Martin as the author"],
+      [
+        "1",
+        "written by Martin, illustrated by Dupont and published in Paris between 1920 and 1930"
+      ]
+    ],
+    "sections": [
+      {
+        "label": "Search",
+        "title": "A name is a starting point. An edition needs more detail.",
+        "paragraphs": [
+          "The bookshop manages over 10,000 catalogue entries. When I rebuilt its PHP site in Next.js, I kept two ways to explore the MySQL catalogue. Quick search looks through descriptions and author names. Advanced search lets collectors specify the edition they want.",
+          "The form offers 13 criteria. Five identify people by role: author, illustrator, photographer, bookbinder and dedicatee. The other eight cover title, description, publisher, place of publication, the start and end years of a date range, and two flags for manuscripts and large-paper copies."
+        ]
+      },
+      {
+        "label": "Data model",
+        "title": "A role describes a person’s relationship to a book",
+        "paragraphs": [
+          "Someone can write one book and illustrate another. In the existing schema, a linking table stores the book ID, the person ID and the role. That relationship is what I query.",
+          "To find a book written by Martin and illustrated by Dupont, the query needs two different rows. Requiring one row to represent both an author and an illustrator would return nothing. Looking for the two names alone would also match the reverse pairing.",
+          "In the Next.js route, I use Drizzle ORM to build a separate SQL EXISTS condition for each requested role. Each condition checks the name and role against the same book ID. MySQL combines these checks with the other filters and limits results to public entries."
+        ]
+      },
+      {
+        "label": "Verification",
+        "title": "Swapping the roles to test the query",
+        "paragraphs": [
+          "I checked the route logic against fictional data in memory. Of three public entries for “Traversées”, two credit Martin as the author and one as the illustrator. Entering the same name in different fields returns either two entries or one, never all three.",
+          "Asking for Martin as author and Dupont as illustrator, published in Paris from 1920 to 1930 inclusive, leaves only the 1930 entry. The 1929 entry has the roles reversed. The 1942 entry has the right people but falls outside the date range.",
+          "The matching record has five people and two images attached. I group rows by catalogue ID before returning results. The five relationships don’t inflate the count, and separate copies of the same title stay distinct."
+        ]
+      },
+      {
+        "label": "Navigation",
+        "title": "Keeping a reader’s place in the catalogue",
+        "paragraphs": [
+          "The form puts search criteria in the URL so readers can share a search with another collector. They can sort by publication year, price or the order in which books were added, and reveal ten more results at a time.",
+          "Before opening a book page, the interface stores the search, the number of visible results and the scroll position in the browser session. On return, it restores enough results to display the reader’s place before scrolling back to it."
+        ]
+      }
+    ]
+  },
+  "assistant-genai": {
+    "title": "OCR and generative AI for booksellers | GenAI Book Assistant",
+    "description": "From a back cover to three editorial drafts: how I combined Tesseract OCR, Next.js and the OpenAI API in an assistant for booksellers.",
+    "headline": ["One source,", "three drafts."],
+    "lead": "A catalogue entry describes a book. A newsletter gives readers a reason to pick it up. I designed an assistant that uses the same back-cover blurb to draft copy for different audiences.",
+    "stack": ["Next.js", "TypeScript", "Tesseract OCR", "OpenAI API"],
+    "caption": "Product description mode · using the title, author and source text",
+    "steps": [
+      ["1", "source text, pasted or extracted from a photo"],
+      ["1", "call to the OpenAI API"],
+      ["3", "drafts to review and copy separately"]
+    ],
+    "sections": [
+      {
+        "label": "Editorial brief",
+        "title": "What changes between a catalogue entry and a newsletter?",
+        "paragraphs": [
+          "Working in journalism taught me how to write several pieces from the same material. In a bookshop, a blurb can inform a product description, a meta description and a newsletter announcement. Deciding what to leave out matters as much as deciding what to keep.",
+          "For the catalogue, I ask for a factual account of the subject, genre and style. For the meta description, I specify a 160-character limit. For the newsletter, I ask for a short introduction without sales clichés. Booksellers can also choose two separate modes: a short review or a translation from French into English."
+        ]
+      },
+      {
+        "label": "Reading the photo",
+        "title": "Extract the text before calling the model",
+        "paragraphs": [
+          "The bookseller supplies the title and author, then pastes the text or photographs the back cover. For a photo, the browser reduces the longest side to 1,500 pixels if necessary and re-encodes the image as a JPEG.",
+          "Tesseract reads the French text on the server. I rejoin words split across lines and normalise whitespace. The Next.js route sends the extracted text to the model along with the title, author and instructions. The photograph is not part of that request.",
+          "If the OCR step returns no text, the application asks for a readable source before calling the model. A blurred photograph can still produce plausible but incorrect text, so the drafts need a human check."
+        ]
+      },
+      {
+        "label": "Generation",
+        "title": "Three formats in a single response",
+        "paragraphs": [
+          "In product description mode, I chose one call rather than sending the same source three times. I ask the model to separate its response using three markers: FICHE, META and NEWSLETTER.",
+          "The server uses the markers to split the response into three fields for React. Each has a separate card and copy button. The bookseller can use the catalogue entry, discard the newsletter draft and revise the meta description.",
+          "The trade-off is that parsing depends on the markers. If one is missing, a field may be empty. Similarly, the length in the brief is an instruction to the model, not an automatically enforced limit."
+        ]
+      },
+      {
+        "label": "Verification",
+        "title": "Testing the workflow, not the quality of the prose",
+        "paragraphs": [
+          "I tested the route with simulated responses from Tesseract and the OpenAI API. With no title, no author or no extracted text, generation doesn’t start. With complete input and a correctly labelled response, one simulated call fills all three fields.",
+          "This checks how the data moves through the application, not whether a summary is accurate. The assistant publishes nothing. Booksellers can compare each draft with the book, check names and adapt the wording to their own voice before sharing it."
+        ]
+      }
+    ]
+  }
+}
