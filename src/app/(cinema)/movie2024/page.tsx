@@ -92,7 +92,7 @@ export default function CinemaPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const shareUrl = 'https://www.bethere.cyrildegraeve.dev/';
+  const shareUrl = 'https://bethere.cyrildegraeve.dev/movie2024';
   const shareText = 'Découvrez le Top 10 Cinéma 2024 de Roissi !';
 
   return (
@@ -245,7 +245,7 @@ export default function CinemaPage() {
             <p className="text-3xl sm:text-4xl lg:text-5xl font-semibold">
               Tu veux afficher sur les Internets ton Top 10 à toi ?{' '}
               <motion.a
-                href="https://www.bethere.cyrildegraeve.dev/"
+                href="https://bethere.cyrildegraeve.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contactez-moi via ce lien"

@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -8,7 +10,8 @@ import s from './portfolio.module.css';
 export function ProjectPreview({
   slug,
   name,
-}: Pick<CaseStudy, 'slug' | 'name'>) {
+  priority = false,
+}: Pick<CaseStudy, 'slug' | 'name'> & { priority?: boolean }) {
   const t = useTranslations('caseStudy');
   const dialog = useRef<HTMLDialogElement>(null);
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
@@ -31,6 +34,7 @@ export function ProjectPreview({
           src={path + '-desktop.webp'}
           width={1440}
           height={960}
+          priority={priority}
           alt=""
           sizes="(max-width: 840px) 75vw, 400px"
         />
@@ -38,6 +42,7 @@ export function ProjectPreview({
           src={path + '-mobile.webp'}
           width={780}
           height={1688}
+          priority={priority}
           alt=""
           sizes="(max-width: 840px) 20vw, 110px"
         />

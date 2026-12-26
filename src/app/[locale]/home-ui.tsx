@@ -3,41 +3,32 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { usePathname, useRouter } from 'next/navigation';
 import s from './portfolio.module.css';
 
 function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ');
 }
 
-export function LocaleToggle() {
+export function LocaleToggle({ href }: { href?: string }) {
   const locale = useLocale();
-  const router = useRouter();
-  const pathname = usePathname();
-
   const nextLocale = locale === 'fr' ? 'en' : 'fr';
-
-  function onToggle() {
-    const hash = typeof window !== 'undefined' ? window.location.hash : '';
-    const nextPathname = pathname.replace(
-      /^\/(en|fr)(?=\/|$)/,
-      `/${nextLocale}`
-    );
-    router.push(`${nextPathname}${hash}`);
-  }
+  const label =
+    nextLocale === 'fr' ? 'FR · Passer en français' : 'EN · Switch to English';
 
   return (
-    <button
-      type="button"
-      onClick={onToggle}
+    <a
+      href={href ?? `/${nextLocale}`}
+      hrefLang={nextLocale}
+      lang={nextLocale}
+      onClick={(event) => {
+        event.currentTarget.hash = window.location.hash;
+      }}
       className={s.locale}
-      aria-label={
-        nextLocale === 'fr' ? 'Passer en français' : 'Switch to English'
-      }
+      aria-label={label}
       title={nextLocale === 'fr' ? 'FR' : 'EN'}
     >
       {nextLocale.toUpperCase()}
-    </button>
+    </a>
   );
 }
 

@@ -1,15 +1,13 @@
-// src/app/sitemap.ts
 import type { MetadataRoute } from 'next';
-
-const base = 'https://bethere.cyrildegraeve.dev';
+import { routing } from '@/i18n/routing';
+import { languages, studyLanguages } from '@/lib/site';
+import { studySlugs } from '@/lib/studies';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: `${base}/en`, changeFrequency: 'weekly', priority: 1 },
-    { url: `${base}/fr`, changeFrequency: 'weekly', priority: 0.9 },
-
-    { url: `${base}/movie2024`, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${base}/movie2025`, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${base}/movie2026`, changeFrequency: 'yearly', priority: 0.6 },
-  ];
+  return [languages, ...studySlugs.map(studyLanguages)].flatMap((urls) =>
+    routing.locales.map((locale) => ({
+      url: urls[locale],
+      alternates: { languages: urls },
+    }))
+  );
 }

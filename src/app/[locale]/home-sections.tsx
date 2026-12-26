@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { CONTACT_EMAIL, cvPath, PROFILE_IMAGE, profiles } from '@/lib/profile';
 import ThemeToggle from '@/components/theme-toggle';
 import {
   ArrowUpRight,
+  ArrowRight,
   Calendar,
   ChevronDown,
   Download,
@@ -30,10 +32,11 @@ import {
 } from './home-ui';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { Brand } from './brand';
+import { hasArticle, studyPath } from '@/lib/studies';
+import type { Locale } from '@/i18n/routing';
 import { ProjectPreview } from './project-preview';
 import s from './portfolio.module.css';
-
-const profileImage = '/000001.JPG';
 
 export function TopBar({
   nav,
@@ -95,23 +98,7 @@ export function TopBar({
     <>
       <header className={s.header}>
         <div className={s.bar}>
-          <a href="#top" className={s.brand}>
-            <svg
-              width="76"
-              height="32"
-              viewBox="0 0 76 32"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4.5"
-              aria-hidden="true"
-            >
-              <path d="M17 10.5a8.5 8.5 0 1 0 0 11" />
-              <path d="M22 7.5h6a8.5 8.5 0 0 1 0 17h-6z" />
-              <path d="M56.5 10.5A8.5 8.5 0 1 0 57 21v-4h-7" />
-              <path d="M73 2 62 30" stroke="var(--green)" />
-            </svg>
-            <span>Cyril De Graeve</span>
-          </a>
+          <Brand href="#top" />
           <nav
             aria-label={nav.sections}
             className="hidden items-center gap-6 text-sm text-neutral-600 dark:text-neutral-300 lg:flex"
@@ -168,7 +155,7 @@ export function TopBar({
                 ))}
                 <div className="mt-1 flex border-t border-neutral-200 pt-1 dark:border-neutral-700 sm:hidden">
                   <a
-                    href="https://www.linkedin.com/in/cyril-de-graeve/"
+                    href={profiles.linkedIn}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
@@ -176,7 +163,7 @@ export function TopBar({
                     LinkedIn
                   </a>
                   <a
-                    href="https://github.com/roissi"
+                    href={profiles.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
@@ -189,7 +176,7 @@ export function TopBar({
             <LocaleToggle />
             <ThemeToggle />
             <a
-              href="https://www.linkedin.com/in/cyril-de-graeve/"
+              href={profiles.linkedIn}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden rounded-full p-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white sm:inline-flex"
@@ -198,7 +185,7 @@ export function TopBar({
               <Linkedin className="h-5 w-5" />
             </a>
             <a
-              href="https://github.com/roissi"
+              href={profiles.github}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden rounded-full p-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white sm:inline-flex"
@@ -273,7 +260,7 @@ export function HeroSection({
         <div className={s.profile}>
           <div className={s.portrait}>
             <Image
-              src={profileImage}
+              src={PROFILE_IMAGE}
               alt="Cyril De Graeve"
               width={664}
               height={755}
@@ -286,9 +273,9 @@ export function HeroSection({
               <MapPin size={16} />
               {remote}
             </span>
-            <a href="mailto:contact@cyrildegraeve.dev">
+            <a href={`mailto:${CONTACT_EMAIL}`}>
               <Mail size={16} />
-              contact@cyrildegraeve.dev
+              {CONTACT_EMAIL}
             </a>
             <a href="tel:+33676045431">
               <Phone size={16} />
@@ -296,7 +283,7 @@ export function HeroSection({
             </a>
             <a
               className={s.cv}
-              href={`/Cyril-De-Graeve-CV-${locale.toUpperCase()}.pdf`}
+              href={cvPath(locale)}
               download
               hrefLang={locale}
               type="application/pdf"
@@ -486,6 +473,7 @@ export function CaseStudiesSection({
   onReturn: () => void;
 }) {
   const t = useTranslations('caseStudy');
+  const locale = useLocale() as Locale;
   return (
     <Section id="case-studies" eyebrow={eyebrow} title={title}>
       <div className="grid gap-6">
@@ -506,6 +494,16 @@ export function CaseStudiesSection({
                       <Pill key={tech}>{tech}</Pill>
                     ))}
                   </div>
+                  {hasArticle(cs.slug) && (
+                    <a
+                      className={s.readStudy}
+                      href={studyPath(locale, cs.slug)}
+                    >
+                      {t('read')}
+                      <span className="sr-only"> · {cs.name}</span>
+                      <ArrowRight size={17} aria-hidden />
+                    </a>
+                  )}
                 </div>
               </div>
               <div className={s.studyActions}>
@@ -597,7 +595,7 @@ export function ContactSection({
 
               <div className="mt-4 space-y-2 text-sm">
                 <div className="flex items-center gap-2 text-neutral-700 dark:text-neutral-200">
-                  <Mail className="h-4 w-4" /> contact@cyrildegraeve.dev
+                  <Mail className="h-4 w-4" /> {CONTACT_EMAIL}
                 </div>
                 <div className="flex items-center gap-2 text-neutral-700 dark:text-neutral-200">
                   <Phone className="h-4 w-4" /> 06 76 04 54 31
@@ -613,7 +611,7 @@ export function ContactSection({
                 {ctaCalendly}
               </PrimaryButton>
               <GhostButton
-                href="mailto:contact@cyrildegraeve.dev"
+                href={`mailto:${CONTACT_EMAIL}`}
                 icon={<Mail className="h-4 w-4" />}
               >
                 {ctaEmail}

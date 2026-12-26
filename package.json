@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test:seo": "node --test tests/seo.test.mjs",
     "lint": "next lint",
     "format": "prettier --write ."
   },

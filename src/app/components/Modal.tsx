@@ -10,8 +10,6 @@ const Modal: FC<{ onClose: () => void; type: string }> = ({
     switch (type) {
       case 'cv':
         return 'Curriculum Vitae';
-      case 'technicalFile':
-        return 'Technical File';
       case 'offers':
         return 'My Offers';
       case 'portfolio':
@@ -27,11 +25,6 @@ const Modal: FC<{ onClose: () => void; type: string }> = ({
         return [
           { label: 'EN version', href: '/Cyril-De-Graeve-CV-EN.pdf' },
           { label: 'FR version', href: '/Cyril-De-Graeve-CV-FR.pdf' },
-        ];
-      case 'technicalFile':
-        return [
-          { label: 'EN version', href: '/TekFile_EN.pdf' },
-          { label: 'FR version', href: '/TekFile_FR.pdf' },
         ];
       case 'offers':
         return [
